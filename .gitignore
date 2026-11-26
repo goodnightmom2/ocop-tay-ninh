@@ -7,3 +7,4 @@ coverage/
 .env*
 !.env.example
 .student-seq.json
+*.docx
