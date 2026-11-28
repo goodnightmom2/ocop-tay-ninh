@@ -110,16 +110,19 @@ export function HomeView({
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-14">
-      {/* HERO SECTION VỚI 4 ẢNH XÒE 2 BÊN (2 ẢNH XÒE BÊN TRÁI, 2 ẢNH XÒE BÊN PHẢI) */}
-      <section className="relative bg-white/90 backdrop-blur-sm border border-slate-200 rounded-3xl px-4 py-8 sm:px-10 sm:py-14 overflow-hidden shadow-sm">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+    <div className="w-full space-y-8 sm:space-y-14 pb-6 sm:pb-10">
+      {/* HERO SECTION TRẢI RỘNG TOÀN MÀN HÌNH TỪ TRÁI SANG PHẢI VỚI NỀN NÚI BÀ ĐEN (/image/hero-banner-bg.jpg) */}
+      <section
+        className="relative w-full bg-cover bg-center bg-no-repeat border-b border-amber-300/80 px-4 py-10 sm:px-10 sm:py-16 lg:py-20 overflow-hidden shadow-md"
+        style={{ backgroundImage: "url('/image/hero-banner-bg.jpg')" }}
+      >
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center relative z-10">
           {/* Cột trái: 2 ảnh xòe bên trái */}
-          <div className="lg:col-span-3 flex flex-row lg:flex-col items-center justify-center gap-2 sm:gap-6 order-2 lg:order-1">
+          <div className="lg:col-span-3 flex flex-row lg:flex-col items-center justify-center gap-3 sm:gap-6 order-2 lg:order-1">
             {FANNED_LEFT_IMAGES.map((img) => (
               <div
                 key={img.src}
-                className={`w-28 h-36 sm:w-36 sm:h-44 md:w-40 md:h-48 bg-white p-1.5 sm:p-2 rounded-2xl shadow-md border border-slate-200/90 transition-all duration-300 select-none ${img.className}`}
+                className={`w-28 h-36 sm:w-36 sm:h-44 md:w-44 md:h-52 bg-white p-1.5 sm:p-2 rounded-2xl shadow-lg border-2 border-white/95 transition-all duration-300 select-none ${img.className}`}
               >
                 <img
                   src={img.src}
@@ -131,40 +134,46 @@ export function HomeView({
             ))}
           </div>
 
-          {/* Cột giữa: Tiêu đề trung tâm */}
-          <div className="lg:col-span-6 text-center space-y-3 sm:space-y-4 order-1 lg:order-2 z-10">
-            <div className="text-xs font-semibold text-emerald-800 tracking-wide">
-              Cẩm nang số tương tác · Phường Tân Ninh, Tỉnh Tây Ninh
+          {/* Cột giữa: Tiêu đề trung tâm phông chữ hiện đại, rõ nét, dễ nhận diện */}
+          <div className="lg:col-span-6 text-center space-y-3.5 sm:space-y-5 order-1 lg:order-2 z-10">
+            <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-emerald-700/25 text-xs sm:text-sm font-bold text-emerald-900 tracking-wide shadow-sm">
+              <span>Cẩm nang số tương tác · Phường Tân Ninh, Tỉnh Tây Ninh</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 font-serif-display italic leading-snug uppercase">
-              Khám Phá
-              <br />
-              OCOP Tây Ninh
-              <br />
-              Cẩm Nang Số
-              <br />
-              Tương Tác
-              <br />
-              Dành Cho Học Sinh
+            <h1 className="font-hero-title not-italic uppercase tracking-tight leading-tight select-none space-y-1">
+              <span className="block text-2xl sm:text-3xl md:text-4xl font-extrabold text-emerald-900 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
+                Khám Phá
+              </span>
+              <span className="block text-3xl sm:text-5xl md:text-[52px] font-black text-amber-700 [text-shadow:_0_2px_12px_rgba(255,255,255,1),_0_1px_3px_rgba(255,255,255,1)]">
+                OCOP Tây Ninh
+              </span>
+              <span className="block text-2xl sm:text-4xl md:text-[40px] font-extrabold text-slate-900 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
+                Cẩm Nang Số
+              </span>
+              <span className="block text-2xl sm:text-4xl md:text-[40px] font-extrabold text-slate-900 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
+                Tương Tác
+              </span>
+              <span className="block text-xl sm:text-3xl md:text-4xl font-extrabold text-emerald-800 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
+                Dành Cho Học Sinh
+              </span>
             </h1>
 
-            <p className="text-base sm:text-xl text-slate-700 leading-relaxed max-w-xl mx-auto font-serif-display italic">
+            <p className="text-base sm:text-xl font-bold text-slate-800 leading-relaxed max-w-xl mx-auto [text-shadow:_0_1px_8px_rgba(255,255,255,0.95)]">
               Bạn có thực sự hiểu sản phẩm mình lựa chọn?
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3.5 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigateStation('nhan-dien', 'NHAN_DIEN')}
-                className="px-5 py-3 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm text-center"
+                className="px-6 py-3.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-md text-center"
               >
                 🐝 Bắt đầu Trạm 1: Nhận diện OCOP &rarr;
               </button>
               <button
                 type="button"
                 onClick={onOpenStemGame}
-                className="px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm hover:shadow text-center"
+                className="px-6 py-3.5 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-md hover:shadow-lg text-center"
               >
                 🏛️ Chơi Game: Xây Tháp Tri Thức OCOP
               </button>
@@ -172,11 +181,11 @@ export function HomeView({
           </div>
 
           {/* Cột phải: 2 ảnh xòe bên phải */}
-          <div className="lg:col-span-3 flex flex-row lg:flex-col items-center justify-center gap-2 sm:gap-6 order-3">
+          <div className="lg:col-span-3 flex flex-row lg:flex-col items-center justify-center gap-3 sm:gap-6 order-3">
             {FANNED_RIGHT_IMAGES.map((img) => (
               <div
                 key={img.src}
-                className={`w-28 h-36 sm:w-36 sm:h-44 md:w-40 md:h-48 bg-white p-1.5 sm:p-2 rounded-2xl shadow-md border border-slate-200/90 transition-all duration-300 select-none ${img.className}`}
+                className={`w-28 h-36 sm:w-36 sm:h-44 md:w-44 md:h-52 bg-white p-1.5 sm:p-2 rounded-2xl shadow-lg border-2 border-white/95 transition-all duration-300 select-none ${img.className}`}
               >
                 <img
                   src={img.src}
@@ -189,6 +198,8 @@ export function HomeView({
           </div>
         </div>
       </section>
+
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 space-y-8 sm:space-y-14">
 
       {/* DÃY ẢNH TRƯỢT NGANG (/image/slide1.jpg .. slide6.jpg) */}
       <section aria-label="Dãy ảnh sản phẩm OCOP Tây Ninh" className="overflow-hidden py-2">
@@ -527,6 +538,7 @@ export function HomeView({
           )}
         </div>
       </section>
+      </div>
     </div>
   );
 }

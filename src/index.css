@@ -3,7 +3,8 @@
 @layer base {
   :root {
     --font-display: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hero: 'Montserrat', 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
 
@@ -14,8 +15,12 @@
     overflow-x: hidden;
   }
 
-  h1, .font-serif-display {
+  .font-serif-display {
     font-family: var(--font-display);
+  }
+
+  .font-hero-title {
+    font-family: var(--font-hero);
   }
 
   .font-mono-code {
