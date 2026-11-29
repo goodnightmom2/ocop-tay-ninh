@@ -41,13 +41,62 @@ const FANNED_RIGHT_IMAGES = [
   }
 ];
 
-const CAROUSEL_SLIDES = [
-  { src: '/image/slide1.jpg', alt: 'Sản phẩm 1 - Mật ong Bảo An (Phường Tân Ninh)' },
-  { src: '/image/slide2.jpg', alt: 'Sản phẩm 2 - Bánh tráng Phường Trảng Bàng' },
-  { src: '/image/slide3.jpg', alt: 'Sản phẩm 3 - Mãng cầu Phường Bình Minh & Xã Tân Phú' },
-  { src: '/image/slide4.jpg', alt: 'Sản phẩm 4 - Nhang Vạn Linh Hương (Phường Long Hoa)' },
-  { src: '/image/slide5.jpg', alt: 'Sản phẩm 5 - Muối tôm Thắng Lợi (Xã Châu Thành)' },
-  { src: '/image/slide6.jpg', alt: 'Sản phẩm 6 - Yến sào Yến Loan (Phường Tân Ninh)' }
+interface CarouselMediaItem {
+  type: 'image' | 'video';
+  src: string;
+  alt: string;
+  poster?: string;
+}
+
+const CAROUSEL_SLIDES: CarouselMediaItem[] = [
+  {
+    type: 'image',
+    src: '/image/slide1.jpg',
+    alt: 'Sản phẩm 1 - Mật ong Bảo An (Phường Tân Ninh)'
+  },
+  {
+    type: 'image',
+    src: '/image/slide2.jpg',
+    alt: 'Sản phẩm 2 - Bánh tráng Tân Nhiên (Phường Long Hoa)'
+  },
+  {
+    type: 'image',
+    src: '/image/slide3.jpg',
+    alt: 'Sản phẩm 3 - Mãng cầu Bà Đen (Xã Tân Phú)'
+  },
+  {
+    type: 'video',
+    src: '/image/mang-cau.mov',
+    poster: '/image/slide3.jpg',
+    alt: 'Video giới thiệu Mãng cầu Bà Đen Tây Ninh'
+  },
+  {
+    type: 'image',
+    src: '/image/slide4.jpg',
+    alt: 'Sản phẩm 4 - Nhang Vạn Linh Hương (Phường Long Hoa)'
+  },
+  {
+    type: 'video',
+    src: '/image/nhang.mov',
+    poster: '/image/slide4.jpg',
+    alt: 'Video giới thiệu Nhang Vạn Linh Hương Tây Ninh'
+  },
+  {
+    type: 'image',
+    src: '/image/slide5.jpg',
+    alt: 'Sản phẩm 5 - Muối ớt Thắng Lợi (Phường Tân Ninh)'
+  },
+  {
+    type: 'image',
+    src: '/image/slide6.jpg',
+    alt: 'Sản phẩm 6 - Yến sào Yến Loan (Phường Tân Ninh)'
+  },
+  {
+    type: 'video',
+    src: '/image/yen.mov',
+    poster: '/image/slide6.jpg',
+    alt: 'Video giới thiệu Yến sào Yến Loan Tây Ninh'
+  }
 ];
 
 const CAROUSEL_ACTIVITY_SLIDES = [
@@ -263,21 +312,54 @@ export function HomeView({
         aria-label="Dãy ảnh sản phẩm và hoạt động trải nghiệm OCOP Tây Ninh"
         className="overflow-hidden py-2 space-y-4"
       >
-        {/* Hàng 1: Ảnh sản phẩm OCOP (chạy từ phải sang trái) */}
+        {/* Hàng 1: Ảnh sản phẩm OCOP & 3 Video tự động phát ngay sau sản phẩm tương ứng (chạy từ phải sang trái) */}
         <div className="carousel-track">
-          {[...CAROUSEL_SLIDES, ...CAROUSEL_SLIDES].map((slide, idx) => (
-            <div
-              key={`${slide.src}-${idx}`}
-              className="w-44 h-52 rounded-2xl overflow-hidden shrink-0 bg-white shadow-sm border border-slate-200/80"
-            >
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover block hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-          ))}
+          {[...CAROUSEL_SLIDES, ...CAROUSEL_SLIDES].map((slide, idx) =>
+            slide.type === 'video' ? (
+              <div
+                key={`${slide.src}-${idx}`}
+                className="w-80 sm:w-[368px] h-52 rounded-2xl overflow-hidden shrink-0 bg-slate-900 shadow-sm border border-amber-300/90 relative"
+              >
+                <video
+                  ref={(el) => {
+                    if (el && !el.muted) {
+                      el.muted = true;
+                    }
+                  }}
+                  onCanPlay={(e) => {
+                    const vid = e.currentTarget;
+                    vid.muted = true;
+                    if (vid.paused) {
+                      vid.play().catch(() => {});
+                    }
+                  }}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster={slide.poster}
+                  aria-label={slide.alt}
+                  className="w-full h-full object-cover block pointer-events-none"
+                >
+                  <source src={slide.src} type="video/mp4" />
+                  <source src={slide.src} type="video/quicktime" />
+                </video>
+              </div>
+            ) : (
+              <div
+                key={`${slide.src}-${idx}`}
+                className="w-44 h-52 rounded-2xl overflow-hidden shrink-0 bg-white shadow-sm border border-slate-200/80"
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover block hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            )
+          )}
         </div>
 
         {/* Hàng 2: Ảnh hoạt động thực tế & vinh danh giải thưởng (chạy ngược lại từ trái sang phải) */}

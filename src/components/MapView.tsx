@@ -3,14 +3,13 @@ import { MAP_PRODUCT_PINS, MapProductPin, OcopProductKey } from '../data/ocopDat
 import {
   computeMapRoute,
   interpolateBezierPoint,
-  evaluateHoneyMapChecklist,
   MapCoordinate,
   MapRouteGeometry
 } from '../utils/rules';
 import { logEvent, updateLearningProgress } from '../utils/tracker';
-import { MascotAvatar, ProductIllustration, TayNinhMapBackground } from './Artwork';
+import { MascotAvatar, TayNinhMapBackground } from './Artwork';
 import { StationTab } from './TopNav';
-import { playSfxCorrect, playSfxWrong } from '../utils/sound';
+import { playSfxCorrect } from '../utils/sound';
 
 interface MapViewProps {
   onNavigateStation: (tab: StationTab, stationLogName: string) => void;
@@ -30,22 +29,11 @@ export function MapView({ onNavigateStation }: MapViewProps) {
   const [previousPinKey, setPreviousPinKey] = useState<OcopProductKey | null>(null);
   const [activeRoute, setActiveRoute] = useState<MapRouteGeometry | null>(null);
   const [routeHistory, setRouteHistory] = useState<CompletedRouteLeg[]>([]);
-  const [sourcePortalMessage, setSourcePortalMessage] = useState<string | null>(null);
 
   // Moving mascot position & state on the big map
   const [travelPos, setTravelPos] = useState<MapCoordinate>(() => MAP_PRODUCT_PINS[0].coordinates);
   const [movementMode, setMovementMode] = useState<'roaming' | 'traveling'>('roaming');
   const [patrolStepIndex, setPatrolStepIndex] = useState<number>(0);
-
-  // Quiz state for Honey Pin (3 core information items)
-  const [honeyChecks, setHoneyChecks] = useState<number[]>([]);
-  const [honeyQuizResult, setHoneyQuizResult] = useState<'none' | 'correct' | 'wrong'>('none');
-
-  // Radio quiz states for all 6 pins
-  const [selectedQuizOption, setSelectedQuizOption] = useState<Record<string, string>>({});
-  const [quizResultByPin, setQuizResultByPin] = useState<
-    Record<string, 'none' | 'correct' | 'wrong'>
-  >({});
 
   const activePin: MapProductPin =
     MAP_PRODUCT_PINS.find((p) => p.key === selectedPinKey) || MAP_PRODUCT_PINS[0];
@@ -75,7 +63,6 @@ export function MapView({ onNavigateStation }: MapViewProps) {
     const targetPin = MAP_PRODUCT_PINS.find((p) => p.key === nextKey);
     if (!targetPin) return;
 
-    setSourcePortalMessage(null);
     playSfxCorrect();
 
     if (nextKey !== selectedPinKey) {
@@ -145,51 +132,6 @@ export function MapView({ onNavigateStation }: MapViewProps) {
     setPatrolStepIndex(nextIdx);
     setTravelPos(waypoints[nextIdx]);
     playSfxCorrect();
-  }
-
-  function toggleHoneyCheck(id: number) {
-    setHoneyQuizResult('none');
-    setHoneyChecks((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  }
-
-  function handleCheckHoneyQuiz() {
-    const isCorrect = evaluateHoneyMapChecklist(honeyChecks);
-    if (isCorrect) {
-      setHoneyQuizResult('correct');
-      playSfxCorrect();
-      logEvent('LAM_QUIZ_HO_SO_MAT_ONG', 'Đúng');
-      updateLearningProgress((prev) => ({
-        ...prev,
-        mapQuizzesPassed: prev.mapQuizzesPassed.includes('honey')
-          ? prev.mapQuizzesPassed
-          : [...prev.mapQuizzesPassed, 'honey']
-      }));
-    } else {
-      setHoneyQuizResult('wrong');
-      playSfxWrong();
-      logEvent('LAM_QUIZ_HO_SO_MAT_ONG', 'Sai');
-    }
-  }
-
-  function handleCheckFieldQuiz(pin: MapProductPin) {
-    const chosen = selectedQuizOption[pin.key] || '';
-    if (chosen === pin.fieldQuiz.correctVal) {
-      setQuizResultByPin((prev) => ({ ...prev, [pin.key]: 'correct' }));
-      playSfxCorrect();
-      logEvent(`LAM_QUIZ_MAP_${pin.key.toUpperCase()}`, 'Đúng');
-      updateLearningProgress((prev) => ({
-        ...prev,
-        mapQuizzesPassed: prev.mapQuizzesPassed.includes(pin.key)
-          ? prev.mapQuizzesPassed
-          : [...prev.mapQuizzesPassed, pin.key]
-      }));
-    } else {
-      setQuizResultByPin((prev) => ({ ...prev, [pin.key]: 'wrong' }));
-      playSfxWrong();
-      logEvent(`LAM_QUIZ_MAP_${pin.key.toUpperCase()}`, 'Sai');
-    }
   }
 
   // Build SVG polygon points for the active product's patrol loop on the big map
@@ -533,307 +475,6 @@ export function MapView({ onNavigateStation }: MapViewProps) {
             <span className="sm:hidden">👆 Chạm sản phẩm khác để nối đường đi!</span>
             <span className="hidden sm:inline">👆 Bấm vào sản phẩm khác trên bản đồ để xem đường đi di chuyển từ {activePin.name} ({activePin.mascotName}) đến điểm mới!</span>
           </div>
-        </div>
-
-        {/* KHUNG THÔNG TIN CHI TIẾT & VIDEO GIỚI THIỆU KHI BẤM VÀO ĐIỂM GHIM */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-6 shadow-sm">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            <div className="md:col-span-5 space-y-4">
-              {activePin.hasVideo && activePin.videoSrc ? (
-                <>
-                  {/* KHUNG XEM VIDEO NGẮN GIỚI THIỆU SẢN PHẨM (MÃNG CẦU & NHANG) */}
-                  <div
-                    className="bg-slate-900 text-slate-100 rounded-2xl p-4 space-y-3 border border-slate-800 shadow-sm"
-                    data-testid="map-product-video-box"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-xs font-extrabold text-amber-400 flex items-center gap-1.5">
-                        <span>🎬</span>
-                        <span>VIDEO GIỚI THIỆU: {activePin.name.toUpperCase()} ({activePin.mascotName})</span>
-                      </div>
-                    </div>
-
-                    <div className="w-full rounded-xl overflow-hidden bg-black border border-slate-700">
-                      <video
-                        key={activePin.videoSrc}
-                        src={activePin.videoSrc}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        poster={activePin.mascotImage}
-                        className="w-full h-56 object-contain block bg-black"
-                        onPlay={() =>
-                          logEvent(
-                            `XEM_VIDEO_${activePin.key.toUpperCase()}`,
-                            `Phát video giới thiệu ${activePin.name} (${activePin.videoSrc})`
-                          )
-                        }
-                      >
-                        Trình duyệt của bạn không hỗ trợ thẻ video.
-                      </video>
-                    </div>
-
-                    {activePin.documentarySummary && (
-                      <div className="border-t border-slate-800 pt-2.5 space-y-1">
-                        <div className="text-xs font-bold text-slate-200">
-                          Tóm tắt nội dung video ({activePin.documentarySummary.duration}):
-                        </div>
-                        <ul className="space-y-1 text-xs text-slate-300">
-                          {activePin.documentarySummary.productionSteps.map((step, i) => (
-                            <li key={i}>{step}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ẢNH THỰC ĐỊA DƯỚI VIDEO (map-mangcau.jpg / map-nhang.jpg) */}
-                  <div className="rounded-2xl overflow-hidden border-2 border-amber-200 bg-amber-50/30 flex items-center justify-center p-1">
-                    {activePin.bottomImage ? (
-                      <img
-                        src={activePin.bottomImage}
-                        alt={`Hình ảnh thực địa ${activePin.name}`}
-                        referrerPolicy="no-referrer"
-                        className="w-full max-h-60 sm:max-h-72 object-contain block"
-                      />
-                    ) : (
-                      <ProductIllustration
-                        productKey={activePin.key}
-                        className="w-full h-44 object-contain p-2 bg-amber-50/40"
-                      />
-                    )}
-                  </div>
-                </>
-              ) : (
-                /* HIỂN THỊ ẢNH SẢN PHẨM: YẾN SÀO, MUỐI TÔM, BÁNH TRÁNG, MẬT ONG */
-                <div className="space-y-4">
-                  <div
-                    data-testid="map-product-image-box"
-                    className="rounded-2xl overflow-hidden border-2 border-amber-200 bg-amber-50/30 flex items-center justify-center p-1.5 shadow-sm"
-                  >
-                    <img
-                      src={activePin.productImage || activePin.mascotImage}
-                      alt={`Hình ảnh sản phẩm ${activePin.name}`}
-                      referrerPolicy="no-referrer"
-                      className="w-full max-h-80 sm:max-h-[460px] object-contain block rounded-xl"
-                    />
-                  </div>
-
-                  {activePin.bottomImage && (
-                    <div
-                      data-testid="map-product-bottom-image-box"
-                      className="rounded-2xl overflow-hidden border-2 border-amber-200 bg-amber-50/30 flex items-center justify-center p-1.5 shadow-sm"
-                    >
-                      <img
-                        src={activePin.bottomImage}
-                        alt={`Giấy chứng nhận / Hình ảnh bổ sung ${activePin.name}`}
-                        referrerPolicy="no-referrer"
-                        className="w-full max-h-80 sm:max-h-[460px] object-contain block rounded-xl"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="md:col-span-7 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="text-xs font-extrabold uppercase text-amber-800">
-                    {activePin.icon} LINH VẬT ĐẠI DIỆN: {activePin.mascotBadge.toUpperCase()}
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
-                    {activePin.title}
-                  </h3>
-                  <a
-                    href={activePin.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 underline mt-1 whitespace-pre-line"
-                  >
-                    <span>{activePin.location}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-
-              <p className="text-sm text-slate-600 leading-relaxed">{activePin.desc}</p>
-
-              {/* Thẻ hồ sơ chuẩn OCOP */}
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
-                <div className="font-bold text-slate-900 border-b border-slate-200 pb-2">
-                  {activePin.icon} HỒ SƠ ĐỊNH DANH SẢN PHẨM OCOP
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <span className="text-slate-500 font-semibold">Tên sản phẩm:</span>
-                  <span className="sm:col-span-2 font-bold text-slate-900">
-                    {activePin.profile.productName}
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <span className="text-slate-500 font-semibold">🐾 Linh vật:</span>
-                  <span className="sm:col-span-2 font-bold text-amber-900">
-                    {activePin.mascotBadge}
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <span className="text-slate-500 font-semibold">📍 Địa phương:</span>
-                  <span className="sm:col-span-2 text-slate-800 whitespace-pre-line">{activePin.profile.locality}</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <span className="text-slate-500 font-semibold">🏭 Chủ thể:</span>
-                  <span className="sm:col-span-2 font-semibold text-slate-900">
-                    {activePin.profile.producer}
-                  </span>
-                </div>
-                {activePin.profile.contact && (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
-                    <span className="text-slate-500 font-semibold">📞 Liên hệ / Nguồn:</span>
-                    <span className="sm:col-span-2 text-slate-700 font-mono-code text-xs">
-                      {activePin.profile.contact}
-                    </span>
-                  </div>
-                )}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <span className="text-slate-500 font-semibold">📦 Nhóm ngành:</span>
-                  <span className="sm:col-span-2 text-slate-800">{activePin.profile.category}</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <span className="text-slate-500 font-semibold">⭐ Chứng nhận:</span>
-                  <span className="sm:col-span-2 font-bold text-emerald-800">
-                    {activePin.profile.ocopRating} ({activePin.profile.decisionCode})
-                  </span>
-                </div>
-
-                <div className="pt-2 flex flex-wrap items-center gap-2.5">
-                  <a
-                    href={activePin.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      logEvent(
-                        `MO_GOOGLE_MAPS_${activePin.key.toUpperCase()}`,
-                        `Mở Google Maps: ${activePin.googleMapsAddress}`
-                      )
-                    }
-                    className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer no-underline inline-flex items-center gap-1.5 shadow-xs"
-                  >
-                    <span>🗺️ MỞ VỊ TRÍ TRÊN GOOGLE MAPS</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      logEvent(`XEM_THEM_${activePin.key.toUpperCase()}`, 'Tra cứu cổng thông tin chính thức');
-                      setSourcePortalMessage(
-                        `Đã xác thực hồ sơ "${activePin.profile.productName}" (${activePin.mascotBadge}) của chủ thể "${activePin.profile.producer}" trên Cổng dữ liệu OCOP tỉnh Tây Ninh (${activePin.profile.decisionCode}).`
-                      );
-                    }}
-                    className="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-lg transition-colors cursor-pointer"
-                  >
-                    🔎 ĐỐI CHIẾU NGUỒN CHÍNH THỨC
-                  </button>
-                </div>
-
-                {sourcePortalMessage && (
-                  <div className="mt-2 p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-950 font-medium">
-                    🏛️ {sourcePortalMessage}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* CÂU HỎI THỰC ĐỊA TƯƠNG TÁC TẠI MỖI TRẠM SẢN PHẨM */}
-          {activePin.key === 'honey' ? (
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-5 space-y-3">
-              <p className="text-sm font-bold text-emerald-950">
-                📝 Bài tập thực địa cùng Con Ong (Mật Ong Bảo An): Em hãy đánh dấu chọn đúng 3 thông tin cốt lõi cần kiểm chứng trên hồ sơ OCOP:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                {[
-                  { id: 1, label: 'Chủ thể sản xuất' },
-                  { id: 2, label: 'Nguồn gốc địa phương' },
-                  { id: 3, label: 'Thông tin sản phẩm & chứng nhận OCOP' },
-                  { id: 4, label: 'Màu sắc yêu thích của người bán' }
-                ].map((item) => (
-                  <label
-                    key={item.id}
-                    className="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer hover:border-emerald-600"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={honeyChecks.includes(item.id)}
-                      onChange={() => toggleHoneyCheck(item.id)}
-                      className="w-4 h-4 accent-emerald-800"
-                    />
-                    <span className="text-slate-800">{item.label}</span>
-                  </label>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={handleCheckHoneyQuiz}
-                className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
-              >
-                Kiểm tra kết quả
-              </button>
-              {honeyQuizResult === 'correct' && (
-                <p className="text-xs font-bold text-emerald-800">
-                  ✅ Chính xác! Con Ong khen bạn đã chọn đúng 3 thông tin cốt lõi: Chủ thể sản xuất, Nguồn gốc địa phương và Thông tin sản phẩm.
-                </p>
-              )}
-              {honeyQuizResult === 'wrong' && (
-                <p className="text-xs font-bold text-red-700">
-                  ❌ Chưa đúng! Hãy chọn đủ 3 thông tin cốt lõi và loại bỏ "Màu sắc yêu thích của người bán".
-                </p>
-              )}
-            </div>
-          ) : (
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-5 space-y-3">
-              <p className="text-sm font-bold text-emerald-950">
-                📝 Câu hỏi thực địa cùng {activePin.mascotName} ({activePin.name}): {activePin.fieldQuiz.question}
-              </p>
-              <div className="space-y-2 text-sm">
-                {activePin.fieldQuiz.options.map((opt) => (
-                  <label
-                    key={opt.val}
-                    className="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer hover:border-emerald-600"
-                  >
-                    <input
-                      type="radio"
-                      name={`quiz_${activePin.key}`}
-                      value={opt.val}
-                      checked={(selectedQuizOption[activePin.key] || '') === opt.val}
-                      onChange={() => {
-                        setSelectedQuizOption((prev) => ({ ...prev, [activePin.key]: opt.val }));
-                        setQuizResultByPin((prev) => ({ ...prev, [activePin.key]: 'none' }));
-                      }}
-                      className="w-4 h-4 accent-emerald-800"
-                    />
-                    <span className="text-slate-800">{opt.label}</span>
-                  </label>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => handleCheckFieldQuiz(activePin)}
-                className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
-              >
-                Kiểm tra câu trả lời
-              </button>
-              {quizResultByPin[activePin.key] === 'correct' && (
-                <p className="text-xs font-bold text-emerald-800">
-                  ✅ {activePin.fieldQuiz.correctExplain}
-                </p>
-              )}
-              {quizResultByPin[activePin.key] === 'wrong' && (
-                <p className="text-xs font-bold text-red-700">
-                  ❌ {activePin.fieldQuiz.wrongExplain}
-                </p>
-              )}
-            </div>
-          )}
         </div>
       </section>
 
