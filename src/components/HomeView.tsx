@@ -50,6 +50,63 @@ const CAROUSEL_SLIDES = [
   { src: '/image/slide6.jpg', alt: 'Sản phẩm 6 - Yến sào Yến Loan (Phường Tân Ninh)' }
 ];
 
+const CAROUSEL_ACTIVITY_SLIDES = [
+  {
+    src: '/image/activity1.jpg',
+    alt: 'Học sinh trải nghiệm thực tế tại cơ sở Nhang Vạn Linh Hương',
+    width: 1024,
+    height: 573
+  },
+  {
+    src: '/image/activity2.jpg',
+    alt: 'Ghi hình tư liệu thực tế tại làng nghề Nhang Vạn Linh Hương',
+    width: 1024,
+    height: 768
+  },
+  {
+    src: '/image/activity3.jpg',
+    alt: 'Đoàn dự án OCOP Tây Ninh thực tế tại HTX Dịch vụ nông nghiệp Minh Trung',
+    width: 1024,
+    height: 682
+  },
+  {
+    src: '/image/activity4.jpg',
+    alt: 'Tham quan Vựa trái cây Minh Trung – Nông sản sạch đạt chuẩn OCOP',
+    width: 1024,
+    height: 682
+  },
+  {
+    src: '/image/activity5.jpg',
+    alt: 'Vinh danh các học sinh đạt giải hoạt động trải nghiệm OCOP',
+    width: 822,
+    height: 540
+  },
+  {
+    src: '/image/activity6.jpg',
+    alt: 'Trao phần thưởng cho thí sinh đạt giải tìm hiểu sản phẩm OCOP',
+    width: 822,
+    height: 540
+  },
+  {
+    src: '/image/activity7.jpg',
+    alt: 'Cơ cấu giải thưởng Minigame khám phá OCOP Tây Ninh',
+    width: 1024,
+    height: 682
+  },
+  {
+    src: '/image/activity8.jpg',
+    alt: 'Bảng vàng vinh danh thí sinh và tập thể đạt giải OCOP – Nâng tầm giá trị Việt',
+    width: 1024,
+    height: 576
+  },
+  {
+    src: '/image/activity9.jpg',
+    alt: 'Đoàn giáo viên và học sinh tham quan thực tế tại Công ty TNHH Tân Nhiên',
+    width: 1024,
+    height: 682
+  }
+];
+
 export function HomeView({
   onNavigateStation,
   onOpenStemGame,
@@ -201,8 +258,12 @@ export function HomeView({
 
       <div className="max-w-5xl mx-auto px-3 sm:px-6 space-y-8 sm:space-y-14">
 
-      {/* DÃY ẢNH TRƯỢT NGANG (/image/slide1.jpg .. slide6.jpg) */}
-      <section aria-label="Dãy ảnh sản phẩm OCOP Tây Ninh" className="overflow-hidden py-2">
+      {/* 2 DÃY ẢNH TRƯỢT NGANG NGƯỢC CHIỀU NHAU */}
+      <section
+        aria-label="Dãy ảnh sản phẩm và hoạt động trải nghiệm OCOP Tây Ninh"
+        className="overflow-hidden py-2 space-y-4"
+      >
+        {/* Hàng 1: Ảnh sản phẩm OCOP (chạy từ phải sang trái) */}
         <div className="carousel-track">
           {[...CAROUSEL_SLIDES, ...CAROUSEL_SLIDES].map((slide, idx) => (
             <div
@@ -214,6 +275,25 @@ export function HomeView({
                 alt={slide.alt}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover block hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Hàng 2: Ảnh hoạt động thực tế & vinh danh giải thưởng (chạy ngược lại từ trái sang phải) */}
+        <div className="carousel-track-reverse">
+          {[...CAROUSEL_ACTIVITY_SLIDES, ...CAROUSEL_ACTIVITY_SLIDES].map((slide, idx) => (
+            <div
+              key={`${slide.src}-${idx}`}
+              className="h-44 sm:h-52 rounded-2xl overflow-hidden shrink-0 bg-white shadow-sm border border-slate-200/80"
+            >
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                width={slide.width}
+                height={slide.height}
+                referrerPolicy="no-referrer"
+                className="h-full w-auto object-cover block hover:scale-105 transition-transform duration-300"
               />
             </div>
           ))}

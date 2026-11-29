@@ -52,14 +52,32 @@
   100% { transform: translateX(-50%); }
 }
 
+@keyframes scrollHReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
 .carousel-track {
   display: flex;
   gap: 18px;
+  padding-right: 18px;
   animation: scrollH 25s linear infinite;
   width: max-content;
 }
 
 .carousel-track:hover {
+  animation-play-state: paused;
+}
+
+.carousel-track-reverse {
+  display: flex;
+  gap: 18px;
+  padding-right: 18px;
+  animation: scrollHReverse 38s linear infinite;
+  width: max-content;
+}
+
+.carousel-track-reverse:hover {
   animation-play-state: paused;
 }
 
