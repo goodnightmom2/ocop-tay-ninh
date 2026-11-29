@@ -319,9 +319,9 @@ export function MapView({ onNavigateStation }: MapViewProps) {
           </div>
         </div>
 
-        {/* VÙNG BẢN ĐỒ TO (BIG INTERACTIVE MAP CANVAS) */}
+        {/* VÙNG BẢN ĐỒ TO (BIG INTERACTIVE MAP CANVAS KHỚP TỶ LỆ BẢN ĐỒ ĐỊA LÝ TÂY NINH) */}
         <div
-          className="relative w-full h-[470px] sm:h-[580px] rounded-2xl sm:rounded-3xl overflow-hidden border-2 sm:border-4 border-white shadow-lg bg-sky-50"
+          className="relative w-full h-[390px] sm:h-auto sm:aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden border-2 sm:border-4 border-white shadow-lg bg-[#e8f6f3]"
           data-testid="ocop-big-map-canvas"
         >
           <TayNinhMapBackground />
@@ -429,9 +429,9 @@ export function MapView({ onNavigateStation }: MapViewProps) {
             </div>
           )}
 
-          {/* Nhãn góc trên Bản đồ to */}
-          <div className="absolute top-2 left-2 sm:top-3.5 sm:left-4 z-20 bg-white/95 backdrop-blur-sm px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-extrabold text-emerald-950 border border-emerald-200 shadow-xs">
-            🗺️ Bản đồ OCOP Tây Ninh <span className="hidden sm:inline">(8 trạm đặc sản · Bấm vào trạm để mở Google Maps)</span>
+          {/* Nhãn góc trên Bản đồ to (đặt góc phải để không che tiêu đề trên ảnh bản đồ nền) */}
+          <div className="absolute top-2 right-2 sm:top-3.5 sm:right-4 z-20 bg-white/95 backdrop-blur-sm px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-extrabold text-emerald-950 border border-emerald-200 shadow-xs">
+            🗺️ 8 trạm OCOP <span className="hidden sm:inline">· Bấm vào trạm để mở Google Maps</span>
           </div>
 
           {/* 8 TRẠM SẢN PHẨM KÈM HÌNH CON VẬT TRÊN BẢN ĐỒ TO -> BẤM MỞ TRỰC TIẾP GOOGLE MAPS */}
@@ -452,7 +452,7 @@ export function MapView({ onNavigateStation }: MapViewProps) {
                 }}
                 aria-label={`Mở vị trí Google Maps của ${pin.name} - ${pin.googleMapsAddress}`}
                 title={`Bấm để mở Google Maps: ${pin.googleMapsAddress}`}
-                className={`-translate-x-1/2 -translate-y-1/2 absolute flex flex-col sm:flex-row items-center sm:gap-2 p-1 sm:p-2 sm:pr-3 rounded-xl sm:rounded-2xl border-2 transition-all duration-150 cursor-pointer no-underline sm:max-w-[185px] ${
+                className={`-translate-x-1/2 -translate-y-1/2 absolute flex flex-col sm:flex-row items-center sm:gap-2 p-1 sm:p-2 sm:pr-3 rounded-xl sm:rounded-2xl border-2 transition-all duration-150 cursor-pointer no-underline sm:max-w-[168px] ${
                   isActive
                     ? 'bg-emerald-900 text-white border-amber-300 shadow-xl ring-2 sm:ring-4 ring-amber-400/50 scale-105 z-25'
                     : isOrigin

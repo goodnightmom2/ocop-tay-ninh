@@ -786,13 +786,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Mật ong Bảo An',
     shortLabel: 'Mật ong – Con Ong',
     district: 'Phường Tân Ninh',
-    coordinates: { x: 15, y: 27 },
+    coordinates: { x: 26, y: 31 },
     patrolWaypoints: [
-      { x: 15, y: 27 },
-      { x: 21, y: 21 },
-      { x: 23, y: 31 },
-      { x: 12, y: 34 },
-      { x: 15, y: 27 }
+      { x: 26, y: 31 },
+      { x: 31, y: 25 },
+      { x: 33, y: 35 },
+      { x: 21, y: 36 },
+      { x: 26, y: 31 }
     ],
     mascotKey: 'bee',
     mascotName: 'Con Ong',
@@ -846,13 +846,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Mãng cầu',
     shortLabel: 'Mãng cầu – Con Sâu',
     district: 'Xã Tân Phú',
-    coordinates: { x: 39, y: 22 },
+    coordinates: { x: 56, y: 18 },
     patrolWaypoints: [
-      { x: 39, y: 22 },
-      { x: 45, y: 17 },
-      { x: 47, y: 27 },
-      { x: 35, y: 29 },
-      { x: 39, y: 22 }
+      { x: 56, y: 18 },
+      { x: 60, y: 14 },
+      { x: 61, y: 23 },
+      { x: 51, y: 22 },
+      { x: 56, y: 18 }
     ],
     mascotKey: 'caterpillar',
     mascotName: 'Con Sâu',
@@ -907,13 +907,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Hạt điều',
     shortLabel: 'Hạt điều – Con Thỏ',
     district: 'Ninh Thạnh / Chà Là',
-    coordinates: { x: 63, y: 29 },
+    coordinates: { x: 78, y: 51 },
     patrolWaypoints: [
-      { x: 63, y: 29 },
-      { x: 68, y: 23 },
-      { x: 70, y: 34 },
-      { x: 58, y: 35 },
-      { x: 63, y: 29 }
+      { x: 78, y: 51 },
+      { x: 82, y: 46 },
+      { x: 83, y: 56 },
+      { x: 73, y: 55 },
+      { x: 78, y: 51 }
     ],
     mascotKey: 'rabbit',
     mascotName: 'Con Thỏ',
@@ -967,13 +967,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Bánh tráng',
     shortLabel: 'Bánh tráng – Con Sóc',
     district: 'Phường Long Hoa',
-    coordinates: { x: 85, y: 23 },
+    coordinates: { x: 78, y: 76 },
     patrolWaypoints: [
-      { x: 85, y: 23 },
-      { x: 89, y: 18 },
-      { x: 80, y: 19 },
-      { x: 81, y: 30 },
-      { x: 85, y: 23 }
+      { x: 78, y: 76 },
+      { x: 82, y: 71 },
+      { x: 73, y: 72 },
+      { x: 75, y: 81 },
+      { x: 78, y: 76 }
     ],
     mascotKey: 'squirrel',
     mascotName: 'Con Sóc',
@@ -1028,13 +1028,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Muối ớt Thắng Lợi',
     shortLabel: 'Muối ớt – Con Tôm',
     district: 'Phường Tân Ninh',
-    coordinates: { x: 15, y: 69 },
+    coordinates: { x: 27, y: 76 },
     patrolWaypoints: [
-      { x: 15, y: 69 },
-      { x: 21, y: 63 },
-      { x: 22, y: 74 },
-      { x: 11, y: 75 },
-      { x: 15, y: 69 }
+      { x: 27, y: 76 },
+      { x: 32, y: 71 },
+      { x: 33, y: 80 },
+      { x: 22, y: 80 },
+      { x: 27, y: 76 }
     ],
     mascotKey: 'shrimp',
     mascotName: 'Con Tôm',
@@ -1089,13 +1089,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Trà Hoàn Ngọc',
     shortLabel: 'Trà Hoàn Ngọc – Con Hươu',
     district: 'Phường Tân Ninh',
-    coordinates: { x: 38, y: 76 },
+    coordinates: { x: 46, y: 52 },
     patrolWaypoints: [
-      { x: 38, y: 76 },
-      { x: 44, y: 70 },
-      { x: 45, y: 81 },
-      { x: 33, y: 81 },
-      { x: 38, y: 76 }
+      { x: 46, y: 52 },
+      { x: 51, y: 47 },
+      { x: 52, y: 57 },
+      { x: 41, y: 56 },
+      { x: 46, y: 52 }
     ],
     mascotKey: 'deer',
     mascotName: 'Con Hươu',
@@ -1149,13 +1149,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Yến sào Yến Loan',
     shortLabel: 'Yến sào – Con Yến',
     district: 'Phường Tân Ninh',
-    coordinates: { x: 62, y: 67 },
+    coordinates: { x: 21, y: 54 },
     patrolWaypoints: [
-      { x: 62, y: 67 },
-      { x: 68, y: 61 },
-      { x: 69, y: 72 },
-      { x: 57, y: 73 },
-      { x: 62, y: 67 }
+      { x: 21, y: 54 },
+      { x: 26, y: 49 },
+      { x: 27, y: 59 },
+      { x: 16, y: 58 },
+      { x: 21, y: 54 }
     ],
     mascotKey: 'swallow',
     mascotName: 'Con Yến',
@@ -1211,13 +1211,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Nhang',
     shortLabel: 'Nhang – Con Rồng',
     district: 'Phường Long Hoa',
-    coordinates: { x: 85, y: 75 },
+    coordinates: { x: 55, y: 69 },
     patrolWaypoints: [
-      { x: 85, y: 75 },
-      { x: 89, y: 68 },
-      { x: 80, y: 69 },
-      { x: 81, y: 80 },
-      { x: 85, y: 75 }
+      { x: 55, y: 69 },
+      { x: 60, y: 64 },
+      { x: 60, y: 74 },
+      { x: 50, y: 73 },
+      { x: 55, y: 69 }
     ],
     mascotKey: 'dragon',
     mascotName: 'Con Rồng',

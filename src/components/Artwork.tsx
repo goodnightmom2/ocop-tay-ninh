@@ -96,9 +96,9 @@ export function TayNinhMapBackground() {
   return (
     <img
       src="/image/ocop-map-bg.jpg"
-      alt="Bản đồ OCOP Tây Ninh"
+      alt="Bản đồ sản phẩm OCOP tỉnh Tây Ninh"
       referrerPolicy="no-referrer"
-      className="w-full h-full object-cover object-bottom select-none pointer-events-none block"
+      className="w-full h-full object-contain sm:object-cover object-center select-none pointer-events-none block"
     />
   );
 }
