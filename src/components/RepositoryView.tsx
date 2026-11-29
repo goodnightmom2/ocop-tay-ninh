@@ -142,7 +142,9 @@ function processImageFileWithColorSignals(
 
 export function RepositoryView({ onNavigateStation }: RepositoryViewProps) {
   const [selectedKey, setSelectedKey] = useState<OcopProductKey>('honey');
-  const [categoryFilter, setCategoryFilter] = useState<'all' | 'Thực phẩm' | 'Thủ công mỹ nghệ & Lưu niệm'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<
+    'all' | 'Thực phẩm' | 'Đồ uống & Dược liệu' | 'Thủ công mỹ nghệ & Lưu niệm'
+  >('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [qrScanned, setQrScanned] = useState(false);
 
@@ -691,8 +693,10 @@ export function RepositoryView({ onNavigateStation }: RepositoryViewProps) {
             </h2>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl self-start">
-            {(['all', 'Thực phẩm', 'Thủ công mỹ nghệ & Lưu niệm'] as const).map((cat) => (
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl self-start">
+            {(
+              ['all', 'Thực phẩm', 'Đồ uống & Dược liệu', 'Thủ công mỹ nghệ & Lưu niệm'] as const
+            ).map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -703,14 +707,14 @@ export function RepositoryView({ onNavigateStation }: RepositoryViewProps) {
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {cat === 'all' ? 'Tất cả 6 sản phẩm' : cat}
+                {cat === 'all' ? `Tất cả ${REPOSITORY_PRODUCTS.length} sản phẩm` : cat}
               </button>
             ))}
           </div>
         </div>
 
-        {/* LƯỚI BỘ SƯU TẬP 6 SẢN PHẨM */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {/* LƯỚI BỘ SƯU TẬP 8 SẢN PHẨM */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {filteredProducts.map((item) => {
             const isSelected = item.key === activeProduct.key;
             const capturedPhoto = photoCollection[item.key];

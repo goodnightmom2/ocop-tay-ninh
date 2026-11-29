@@ -10,6 +10,8 @@ const MASCOT_IMAGES: Record<AnyMascotKey, { src: string; alt: string }> = {
   shrimp: { src: '/image/mascot-muoi-tom.png', alt: 'Muối tôm – Con Tôm' },
   swallow: { src: '/image/mascot-yen-sao.png', alt: 'Yến sào – Con Yến' },
   dragon: { src: '/image/mascot-nhang.png', alt: 'Nhang – Con Rồng' },
+  rabbit: { src: '/image/mascot-hat-dieu.png', alt: 'Hạt điều – Con Thỏ' },
+  deer: { src: '/image/mascot-tra-hoan-ngoc.png', alt: 'Trà Hoàn Ngọc – Con Hươu' },
   otter: { src: '/image/animal-otter.png', alt: 'Rái Cá Nhỏ' },
   turtle: { src: '/image/animal-turtle.png', alt: 'Rùa Nón Lá' }
 };
@@ -60,6 +62,14 @@ const PRODUCT_IMAGES: Record<
   incense: {
     src: '/image/mascot-nhang.png',
     alt: 'Nhang Tây Ninh – Con Rồng'
+  },
+  cashew: {
+    src: '/image/mascot-hat-dieu.png',
+    alt: 'Hạt điều Tây Ninh – Con Thỏ'
+  },
+  herbaltea: {
+    src: '/image/mascot-tra-hoan-ngoc.png',
+    alt: 'Trà Hoàn Ngọc Tây Ninh – Con Hươu'
   }
 };
 

@@ -22,7 +22,9 @@ const VALID_PRODUCT_KEYS: RecognizedOcopKey[] = [
   'ricepaper',
   'shrimpsalt',
   'birdsnest',
-  'incense'
+  'incense',
+  'cashew',
+  'herbaltea'
 ];
 
 function getNextStudentSequence(): number {

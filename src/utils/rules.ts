@@ -504,12 +504,14 @@ export type RecognizedOcopKey =
   | 'ricepaper'
   | 'shrimpsalt'
   | 'birdsnest'
-  | 'incense';
+  | 'incense'
+  | 'cashew'
+  | 'herbaltea';
 
 export interface OcopRecognitionResult {
   productKey: RecognizedOcopKey;
   productName: string;
-  category: 'Thực phẩm' | 'Thủ công mỹ nghệ & Lưu niệm';
+  category: 'Thực phẩm' | 'Đồ uống & Dược liệu' | 'Thủ công mỹ nghệ & Lưu niệm';
   productTypeDetail: string;
   mascotName: string;
   ocopRating: string;
@@ -536,7 +538,7 @@ const PRODUCT_RECOGNITION_METADATA: Record<
     category: 'Thực phẩm',
     productTypeDetail: 'Thực phẩm tươi / Nông sản đặc sản VietGAP',
     mascotName: 'Mãng cầu – Con Sâu',
-    ocopRating: 'OCOP 4 Sao (Phường Bình Minh – Xã Tân Phú)'
+    ocopRating: 'OCOP 4 Sao (Xã Tân Phú – Phường Bình Minh)'
   },
   ricepaper: {
     productKey: 'ricepaper',
@@ -548,11 +550,11 @@ const PRODUCT_RECOGNITION_METADATA: Record<
   },
   shrimpsalt: {
     productKey: 'shrimpsalt',
-    productName: 'MUỐI TÔM THẮNG LỢI',
+    productName: 'MUỐI ỚT / MUỐI TÔM TÂY NINH',
     category: 'Thực phẩm',
-    productTypeDetail: 'Thực phẩm / Gia vị · Cơ sở sản xuất Muối Thắng Lợi',
-    mascotName: 'Muối tôm – Con Tôm',
-    ocopRating: 'OCOP 3 Sao (Ấp Bình Hòa, Xã Châu Thành, Tây Ninh)'
+    productTypeDetail: 'Thực phẩm / Gia vị truyền thống · Cơ sở Muối Thắng Lợi',
+    mascotName: 'Muối ớt – Con Tôm',
+    ocopRating: 'OCOP 3 Sao (Phường Tân Ninh, Tây Ninh)'
   },
   birdsnest: {
     productKey: 'birdsnest',
@@ -569,6 +571,22 @@ const PRODUCT_RECOGNITION_METADATA: Record<
     productTypeDetail: '3 dòng sản phẩm Nhang thảo mộc tự nhiên · Cơ sở Vạn Linh Hương',
     mascotName: 'Nhang – Con Rồng',
     ocopRating: 'OCOP 3 Sao (Phường Long Hoa)'
+  },
+  cashew: {
+    productKey: 'cashew',
+    productName: 'HẠT ĐIỀU TÂY NINH',
+    category: 'Thực phẩm',
+    productTypeDetail: 'Hạt điều rang muối đặc sản · Khu vực Ninh Hưng 2 (Ninh Thạnh / Chà Là)',
+    mascotName: 'Hạt điều – Con Thỏ',
+    ocopRating: 'Sản phẩm OCOP đặc sản Tây Ninh'
+  },
+  herbaltea: {
+    productKey: 'herbaltea',
+    productName: 'TRÀ HOÀN NGỌC 7 NGA',
+    category: 'Đồ uống & Dược liệu',
+    productTypeDetail: 'Trà thảo dược Hoàn Ngọc 7 Nga Tây Ninh · Phường Tân Ninh',
+    mascotName: 'Trà Hoàn Ngọc – Con Hươu',
+    ocopRating: 'OCOP 4 Sao / Dược liệu tiêu biểu Tây Ninh'
   }
 };
 
@@ -701,6 +719,38 @@ export function recognizeOcopProductFromSignals(
       'incense',
       'Nhận diện bó Nhang Vạn Linh Hương tự nhiên (Nhóm Thủ công mỹ nghệ – 3 dòng sản phẩm OCOP 3 Sao).',
       96,
+      'smart-visual'
+    );
+  }
+
+  if (
+    normalizedName.includes('hat-dieu') ||
+    normalizedName.includes('hatdieu') ||
+    normalizedName.includes('cashew') ||
+    normalizedName.includes('dieu') ||
+    normalizedName.includes('tho')
+  ) {
+    return getRecognitionMetadataByKey(
+      'cashew',
+      'Nhận diện hạt điều rang muối vàng giòn đặc sản Tây Ninh (Khu vực Ninh Hưng 2 – Ninh Thạnh / Chà Là).',
+      95,
+      'smart-visual'
+    );
+  }
+
+  if (
+    normalizedName.includes('hoan-ngoc') ||
+    normalizedName.includes('hoanngoc') ||
+    normalizedName.includes('7-nga') ||
+    normalizedName.includes('7nga') ||
+    normalizedName.includes('tra') ||
+    normalizedName.includes('tea') ||
+    normalizedName.includes('huou')
+  ) {
+    return getRecognitionMetadataByKey(
+      'herbaltea',
+      'Nhận diện hộp Trà thảo dược Hoàn Ngọc 7 Nga Tây Ninh (Nhóm Đồ uống & Dược liệu OCOP 4 Sao).',
+      95,
       'smart-visual'
     );
   }

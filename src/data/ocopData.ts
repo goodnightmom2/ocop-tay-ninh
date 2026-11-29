@@ -4,7 +4,9 @@ export type OcopProductKey =
   | 'ricepaper'
   | 'shrimpsalt'
   | 'birdsnest'
-  | 'incense';
+  | 'incense'
+  | 'cashew'
+  | 'herbaltea';
 
 export type OcopMascotKey =
   | 'bee'
@@ -12,7 +14,9 @@ export type OcopMascotKey =
   | 'squirrel'
   | 'shrimp'
   | 'swallow'
-  | 'dragon';
+  | 'dragon'
+  | 'rabbit'
+  | 'deer';
 
 export interface QuizQuestion {
   id: number;
@@ -79,6 +83,8 @@ export interface MapProductPin {
   icon: string;
   title: string;
   location: string;
+  googleMapsAddress: string;
+  googleMapsUrl: string;
   desc: string;
   hasVideo?: boolean;
   videoSrc?: string;
@@ -118,7 +124,7 @@ export interface ProductRepositoryItem {
   mascotImage: string;
   location: string;
   producer: string;
-  category: 'Thực phẩm' | 'Thủ công mỹ nghệ & Lưu niệm';
+  category: 'Thực phẩm' | 'Đồ uống & Dược liệu' | 'Thủ công mỹ nghệ & Lưu niệm';
   ocop: string;
   stars: number;
   decisionNumber: string;
@@ -753,18 +759,26 @@ export const STEM_CHARACTERS: StemCharacter[] = [
     badge: 'Nhang – Con Rồng',
     role: 'Linh vật Nhang Vạn Linh Hương',
     desc: 'Trang nghiêm, lưu giữ nét đẹp văn hóa tâm linh và làng nghề nhang cổ truyền đạt chuẩn OCOP 3 sao tại Phường Long Hoa.'
+  },
+  {
+    key: 'rabbit',
+    name: 'Thỏ Trắng Tinh Nhanh',
+    badge: 'Hạt điều – Con Thỏ',
+    role: 'Linh vật Hạt điều Tây Ninh',
+    desc: 'Nhanh nhẹn, sành ăn, gìn giữ vị béo bùi giòn rụm của hạt điều rang muối vùng Ninh Hưng 2 (Ninh Thạnh / Chà Là).'
+  },
+  {
+    key: 'deer',
+    name: 'Hươu Sao Thảo Dược',
+    badge: 'Trà Hoàn Ngọc – Con Hươu',
+    role: 'Linh vật Trà Hoàn Ngọc 7 Nga',
+    desc: 'Điềm đạm, am hiểu thảo dược quý cây Hoàn Ngọc Tây Ninh giúp thanh nhiệt và chăm sóc sức khỏe.'
   }
 ];
 
 /**
- * Dữ liệu 6 Sản phẩm & 6 Con vật trên Bản đồ OCOP Tây Ninh (Trạm 2)
- * Ứng với đúng 6 hình minh họa trong ảnh:
- * 1. Mật ong - Con Ong
- * 2. Mãng cầu - Con Sâu
- * 3. Bánh tráng - Con Sóc
- * 4. Muối tôm - Con Tôm
- * 5. Yến sào - Con Yến
- * 6. Nhang - Con Rồng
+ * Dữ liệu 8 Sản phẩm & 8 Linh vật trên Bản đồ OCOP Tây Ninh (Trạm 2)
+ * Tích hợp chuyển trang trực tiếp sang Google Maps tại đúng địa chỉ của từng sản phẩm
  */
 export const MAP_PRODUCT_PINS: MapProductPin[] = [
   {
@@ -772,13 +786,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Mật ong Bảo An',
     shortLabel: 'Mật ong – Con Ong',
     district: 'Phường Tân Ninh',
-    coordinates: { x: 20, y: 32 },
+    coordinates: { x: 15, y: 27 },
     patrolWaypoints: [
-      { x: 20, y: 32 },
-      { x: 27, y: 26 },
-      { x: 32, y: 34 },
-      { x: 24, y: 40 },
-      { x: 20, y: 32 }
+      { x: 15, y: 27 },
+      { x: 21, y: 21 },
+      { x: 23, y: 31 },
+      { x: 12, y: 34 },
+      { x: 15, y: 27 }
     ],
     mascotKey: 'bee',
     mascotName: 'Con Ong',
@@ -786,13 +800,17 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     mascotImage: '/image/mascot-mat-ong.png',
     icon: '🐝',
     title: 'Mật Ong Bảo An Tây Ninh (OCOP 4 Sao) – Linh vật Con Ong Chăm Chỉ',
-    location: '📍 Địa chỉ: Số 47, hẻm 48, đường Cách Mạng Tháng Tám, Phường Tân Ninh, Tỉnh Tây Ninh',
+    location: '📍 Địa chỉ: Số 47, hẻm 48, đường Cách Mạng Tháng Tám, phường Tân Ninh, tỉnh Tây Ninh',
+    googleMapsAddress: 'Số 47, hẻm 48, đường Cách Mạng Tháng Tám, phường Tân Ninh, tỉnh Tây Ninh',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('Số 47, hẻm 48, đường Cách Mạng Tháng Tám, phường Tân Ninh, tỉnh Tây Ninh'),
     desc: 'Mật ong Bảo An (Công ty TNHH MTV Ong Mật Bảo An Tây Ninh) hiện có 2 sản phẩm chủ lực đạt chuẩn OCOP 4 sao tỉnh Tây Ninh: Mật ong rừng VQG Lò Gò – Xa Mát (công nhận đợt 2/2024) và Mật ong hoa sao, dầu Bảo An; cùng dòng Mật ong hoa nhãn đạt chuẩn OCOP 3 sao. Sản phẩm khai thác từ nguồn hoa tự nhiên Tây Ninh, giữ trọn enzym quý giá, vị ngọt thanh dịu và giá trị dinh dưỡng cao.',
     hasVideo: false,
     productImage: '/image/map-matong.jpg',
     profile: {
       productName: 'Mật Ong Bảo An – Đạt Chuẩn OCOP 4 Sao Tây Ninh',
-      locality: 'Số 47, hẻm 48, đường Cách Mạng Tháng Tám, Phường Tân Ninh, Tỉnh Tây Ninh',
+      locality: 'Số 47, hẻm 48, đường Cách Mạng Tháng Tám, phường Tân Ninh, tỉnh Tây Ninh',
       producer: 'Công ty TNHH MTV Ong Mật Bảo An Tây Ninh (Đại diện: Nguyễn Đình Vinh)',
       contact: 'Điện thoại: 0909 215 615 / 0918 858 099 / 0916 088 405',
       category: 'Thực phẩm (Sản phẩm OCOP 4 Sao & 3 Sao)',
@@ -827,14 +845,14 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     key: 'custardapple',
     name: 'Mãng cầu',
     shortLabel: 'Mãng cầu – Con Sâu',
-    district: 'Phường Bình Minh – Xã Tân Phú',
-    coordinates: { x: 50, y: 30 },
+    district: 'Xã Tân Phú',
+    coordinates: { x: 39, y: 22 },
     patrolWaypoints: [
-      { x: 50, y: 30 },
-      { x: 56, y: 24 },
-      { x: 60, y: 32 },
-      { x: 53, y: 38 },
-      { x: 50, y: 30 }
+      { x: 39, y: 22 },
+      { x: 45, y: 17 },
+      { x: 47, y: 27 },
+      { x: 35, y: 29 },
+      { x: 39, y: 22 }
     ],
     mascotKey: 'caterpillar',
     mascotName: 'Con Sâu',
@@ -842,15 +860,19 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     mascotImage: '/image/mascot-mang-cau.png',
     icon: '🐛',
     title: 'Mãng Cầu Bà Đen Tây Ninh – Linh vật Con Sâu Xanh',
-    location: '📍 Địa chỉ mới: Số 1 Phạm Công Khiêm, Xã Tân Châu & Xã Tân Phú (vùng trồng Phường Bình Minh – Phường Tân Ninh), tỉnh Tây Ninh',
-    desc: 'Đặc sản Mãng cầu Bà Đen (như thương hiệu Mãng cầu Minh Trung thuộc HTX Dịch vụ nông nghiệp Minh Trung) phát triển mạnh quanh chân Núi Bà Đen (Phường Bình Minh, Phường Tân Ninh) và Xã Tân Phú – Xã Tân Châu. Canh tác theo chuẩn VietGAP nên trái to, gai nở phẳng, thịt dai trắng ngà và thơm ngọt tự nhiên.',
+    location: '📍 Địa chỉ: Số 11/181, đường ĐT.785, tổ 21, ấp Tân Trung B, xã Tân Phú, tỉnh Tây Ninh',
+    googleMapsAddress: 'Số 11/181, đường ĐT.785, tổ 21, ấp Tân Trung B, xã Tân Phú, tỉnh Tây Ninh',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('Số 11/181, đường ĐT.785, tổ 21, ấp Tân Trung B, xã Tân Phú, tỉnh Tây Ninh'),
+    desc: 'Đặc sản Mãng cầu Bà Đen (HTX Dịch vụ nông nghiệp Minh Trung và vùng chuyên canh xã Tân Phú – chân Núi Bà Đen) được canh tác theo chuẩn VietGAP trên nền đất xám phù sa cổ, cho trái to, gai nở phẳng, thịt dai trắng ngà và thơm ngọt tự nhiên.',
     hasVideo: true,
     videoSrc: '/image/mang-cau.mov',
     bottomImage: '/image/map-mangcau.jpg',
     profile: {
-      productName: 'Mãng Cầu Bà Đen – Minh Trung Tây Ninh',
-      locality: 'Phường Bình Minh, Phường Tân Ninh & Xã Tân Phú, Xã Tân Châu, tỉnh Tây Ninh',
-      producer: 'Hợp tác xã Dịch vụ nông nghiệp Minh Trung',
+      productName: 'Mãng Cầu Bà Đen – Đặc Sản OCOP 4 Sao Tây Ninh',
+      locality: 'Số 11/181, đường ĐT.785, tổ 21, ấp Tân Trung B, xã Tân Phú, tỉnh Tây Ninh',
+      producer: 'Hợp tác xã Dịch vụ nông nghiệp Minh Trung / Vùng trồng Xã Tân Phú',
       contact: 'Hotline: 0918 268 242',
       category: 'Nông sản / Thực phẩm tươi (OCOP 4 Sao)',
       ocopRating: 'Sản phẩm OCOP 4 sao đặc sản Tây Ninh',
@@ -859,39 +881,99 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     documentarySummary: {
       duration: '02:40',
       highlights: [
-        'Vùng trồng đất xám phù sa cổ quanh chân Núi Bà Đen (Phường Bình Minh) có biên độ nhiệt ngày đêm lớn giúp trái tích đường.',
-        'Mỗi hộp mãng cầu đều có tem QR truy xuất lô vườn trồng VietGAP.'
+        'Vùng trồng tại xã Tân Phú và quanh chân Núi Bà Đen có thổ nhưỡng đất xám phù sa cổ cùng biên độ nhiệt ngày đêm lớn giúp trái tích đường ngọt thanh.',
+        'Mỗi hộp mãng cầu đều có tem QR truy xuất lô vườn trồng chuẩn VietGAP.'
       ],
       productionSteps: [
-        '01. Chăm sóc hữu cơ theo tiêu chuẩn VietGAP tại Phường Bình Minh & Xã Tân Phú',
+        '01. Chăm sóc hữu cơ theo tiêu chuẩn VietGAP tại ấp Tân Trung B, xã Tân Phú',
         '02. Thu hoạch khi gai nở phẳng, da xanh kem sáng',
-        '03. Phân loại kích cỡ và dán tem truy xuất nguồn gốc HTX Minh Trung'
+        '03. Phân loại kích cỡ và dán tem truy xuất nguồn gốc OCOP 4 sao'
       ]
     },
     fieldQuiz: {
       question: 'Thông tin nào giúp em xác minh đúng nguồn gốc Mãng cầu Bà Đen đạt chuẩn OCOP 4 sao?',
       options: [
         { val: '1', label: 'A. Số lượt thích trên mạng xã hội' },
-        { val: '2', label: 'B. Tên HTX Dịch vụ nông nghiệp Minh Trung, chứng nhận VietGAP và địa chỉ tại Phường Bình Minh / Xã Tân Phú, Tây Ninh' },
+        { val: '2', label: 'B. Tên chủ thể sản xuất, chứng nhận VietGAP và địa chỉ tại đường ĐT.785, ấp Tân Trung B, xã Tân Phú, Tây Ninh' },
         { val: '3', label: 'C. Chỉ nhìn màu sắc bên ngoài vỏ quả' }
       ],
       correctVal: '2',
-      correctExplain: 'Chính xác! Con Sâu Xanh nhắc bạn luôn kiểm tra tên HTX, chứng nhận VietGAP và địa chỉ mới tại Phường Bình Minh – Xã Tân Phú.',
-      wrongExplain: 'Chưa đúng! Hãy kiểm tra tên chủ thể HTX và địa chỉ vùng trồng trên tem truy xuất nhé.'
+      correctExplain: 'Chính xác! Con Sâu Xanh nhắc bạn luôn kiểm tra tên chủ thể, chứng nhận VietGAP và địa chỉ vùng trồng tại xã Tân Phú, tỉnh Tây Ninh.',
+      wrongExplain: 'Chưa đúng! Hãy kiểm tra tên chủ thể và địa chỉ vùng trồng trên tem truy xuất nhé.'
+    }
+  },
+  {
+    key: 'cashew',
+    name: 'Hạt điều',
+    shortLabel: 'Hạt điều – Con Thỏ',
+    district: 'Ninh Thạnh / Chà Là',
+    coordinates: { x: 63, y: 29 },
+    patrolWaypoints: [
+      { x: 63, y: 29 },
+      { x: 68, y: 23 },
+      { x: 70, y: 34 },
+      { x: 58, y: 35 },
+      { x: 63, y: 29 }
+    ],
+    mascotKey: 'rabbit',
+    mascotName: 'Con Thỏ',
+    mascotBadge: 'Hạt điều - Con Thỏ',
+    mascotImage: '/image/mascot-hat-dieu.png',
+    icon: '🥜',
+    title: 'Hạt Điều Rang Muối Tây Ninh – Linh vật Thỏ Trắng Tinh Nhanh',
+    location: '📍 Địa chỉ: Khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh)',
+    googleMapsAddress: 'Khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh)',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('Khu vực Ninh Hưng 2, phường Ninh Thạnh, xã Chà Là, Tây Ninh'),
+    desc: 'Hạt điều rang muối Tây Ninh tại khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh) được tuyển chọn từ những hạt điều chín mẩy, chắc nhân, rang củi hoặc sấy giòn truyền thống kết hợp muối tinh khiết. Hạt điều giữ nguyên lớp vỏ lụa mỏng, vị béo bùi tự nhiên, giàu protein thực vật và khoáng chất tốt cho sức khỏe.',
+    hasVideo: false,
+    productImage: '/image/map-hatdieu.jpg',
+    profile: {
+      productName: 'Hạt Điều Rang Muối Đặc Sản OCOP Tây Ninh',
+      locality: 'Khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh)',
+      producer: 'Cơ sở chế biến Hạt điều OCOP khu vực Ninh Hưng 2 – Tây Ninh',
+      contact: 'Khu vực Ninh Hưng 2, Phường Ninh Thạnh / Xã Chà Là, Tỉnh Tây Ninh',
+      category: 'Thực phẩm chế biến / Nông sản hạt dinh dưỡng',
+      ocopRating: 'Sản phẩm OCOP tiêu biểu tỉnh Tây Ninh (3 – 4 sao)',
+      decisionCode: 'Chứng nhận ATTP & Sản phẩm OCOP tỉnh Tây Ninh'
+    },
+    documentarySummary: {
+      duration: '02:00',
+      highlights: [
+        'Tuyển chọn hạt điều nguyên liệu chắc mẩy vùng đất nắng Tây Ninh, rang muối giữ trọn vị béo ngậy giòn tan.',
+        'Đóng hộp kín hút chân không / niêm phong màng nhôm giúp bảo quản độ giòn tự nhiên không dùng chất bảo quản.'
+      ],
+      productionSteps: [
+        '01. Phân cỡ và tuyển chọn hạt điều thô chắc mẩy tại khu vực Ninh Hưng 2 (Chà Là / Ninh Thạnh)',
+        '02. Rang chín đều cùng muối tinh khiết giữ nguyên lớp vỏ lụa giàu chất chống oxy hóa',
+        '03. Làm nguội chuẩn vệ sinh, đóng hũ niêm phong và dán tem truy xuất nguồn gốc OCOP'
+      ]
+    },
+    fieldQuiz: {
+      question: 'Khi chọn mua Hạt điều rang muối OCOP Tây Ninh, em cần lưu ý kiểm tra dấu hiệu nào để đảm bảo chất lượng?',
+      options: [
+        { val: '1', label: 'A. Hũ đóng kín có nhãn mác rõ ràng, ghi địa chỉ cơ sở tại Khu vực Ninh Hưng 2 (Ninh Thạnh / Chà Là, Tây Ninh), còn hạn sử dụng và hạt giòn thơm tự nhiên' },
+        { val: '2', label: 'B. Hạt điều để hở ngoài không khí ẩm mốc không có nhãn mác' },
+        { val: '3', label: 'C. Chỉ mua loại nhuộm màu sặc sỡ không ghi nơi sản xuất' }
+      ],
+      correctVal: '1',
+      correctExplain: 'Chính xác! Thỏ Trắng khen bạn biết kiểm tra bao bì niêm phong kín, hạn dùng và địa chỉ cơ sở rõ ràng tại Ninh Hưng 2, Tây Ninh.',
+      wrongExplain: 'Chưa đúng! Hãy luôn chọn sản phẩm đóng gói kín, có nhãn mác địa chỉ cơ sở sản xuất và hạn sử dụng minh bạch nhé.'
     }
   },
   {
     key: 'ricepaper',
     name: 'Bánh tráng',
     shortLabel: 'Bánh tráng – Con Sóc',
-    district: 'Phường Long Hoa – Phường Trảng Bàng',
-    coordinates: { x: 80, y: 33 },
+    district: 'Phường Long Hoa',
+    coordinates: { x: 85, y: 23 },
     patrolWaypoints: [
-      { x: 80, y: 33 },
-      { x: 85, y: 26 },
-      { x: 74, y: 27 },
-      { x: 75, y: 39 },
-      { x: 80, y: 33 }
+      { x: 85, y: 23 },
+      { x: 89, y: 18 },
+      { x: 80, y: 19 },
+      { x: 81, y: 30 },
+      { x: 85, y: 23 }
     ],
     mascotKey: 'squirrel',
     mascotName: 'Con Sóc',
@@ -899,15 +981,19 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     mascotImage: '/image/mascot-banh-trang.png',
     icon: '🐿️',
     title: 'Bánh Tráng Tân Nhiên Tây Ninh – Linh vật Con Sóc Khéo Léo',
-    location: '• Địa chỉ cơ sở sản xuất: Số 6 (hoặc số 1), hẻm 34, đường Nguyễn Lương Bằng, phường Long Hoa, thị xã Hòa Thành, tỉnh Tây Ninh.\n• Cửa hàng trưng bày/phân phối tại Tây Ninh: Số 02, Đặng Ngọc Chinh, Khu phố 1, Phường Tân Ninh, Tây Ninh',
+    location: '📍 Địa chỉ: 01 hẻm 32 Nguyễn Lương Bằng, ấp Trường Phú, Long Hoa, Tây Ninh',
+    googleMapsAddress: '01 hẻm 32 Nguyễn Lương Bằng, ấp Trường Phú, Long Hoa, Tây Ninh',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('01 hẻm 32 Nguyễn Lương Bằng, ấp Trường Phú, Long Hoa, Tây Ninh'),
     desc: 'Công ty TNHH Tân Nhiên sở hữu Bánh tráng siêu mỏng Tân Nhiên (không nhúng nước) là sản phẩm chủ lực đầu tiên của tỉnh Tây Ninh được Bộ Nông nghiệp và Phát triển nông thôn công nhận đạt OCOP 5 sao Quốc gia (tháng 1/2025). Đồng thời, 4 dòng bánh tráng trộn ăn liền của công ty (phô mai, sa tế tỏi, sa tế tôm hành, ớt bay muối nhuyễn siêu cay) được tỉnh Tây Ninh công nhận đạt chuẩn OCOP 3 sao cấp Tỉnh.',
     hasVideo: false,
     productImage: '/image/map-banhtrang.jpg',
     profile: {
       productName: 'Bánh Tráng Siêu Mỏng Tân Nhiên (OCOP 5 Sao) & Bánh Tráng Trộn (OCOP 3 Sao)',
-      locality: '• Địa chỉ cơ sở sản xuất: Số 6 (hoặc số 1), hẻm 34, đường Nguyễn Lương Bằng, phường Long Hoa, thị xã Hòa Thành, tỉnh Tây Ninh.\n• Cửa hàng trưng bày/phân phối tại Tây Ninh: Số 02, Đặng Ngọc Chinh, Khu phố 1, Phường Tân Ninh, Tây Ninh',
+      locality: '01 hẻm 32 Nguyễn Lương Bằng, ấp Trường Phú, Long Hoa, Tây Ninh',
       producer: 'Công ty TNHH Tân Nhiên',
-      contact: 'Cơ sở: Hẻm 34 Nguyễn Lương Bằng, P. Long Hoa | Showroom: Số 02 Đặng Ngọc Chinh, P. Tân Ninh',
+      contact: 'Địa chỉ: 01 hẻm 32 Nguyễn Lương Bằng, ấp Trường Phú, Long Hoa, Tây Ninh | ĐT: 0784 691 111',
       category: 'Thực phẩm chế biến & Xuất khẩu',
       ocopRating: 'OCOP 5 Sao Cấp Quốc Gia & OCOP 3 Sao Cấp Tỉnh',
       decisionCode: 'QĐ công nhận OCOP 5 Sao Quốc Gia (Bộ NN&PTNT 1/2025) & OCOP 3 Sao Tỉnh'
@@ -917,7 +1003,7 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
       highlights: [
         'Hạng OCOP 5 sao (Cấp Quốc gia): Bánh tráng siêu mỏng Tân Nhiên (không nhúng nước) – công nhận 1/2025 (quy cách 120g, 250g, 300g, 400g, 450g).',
         'Hạng OCOP 3 sao (Cấp Tỉnh): 4 dòng bánh tráng trộn ăn liền (phô mai, sa tế tỏi, sa tế tôm hành, ớt bay muối nhuyễn siêu cay).',
-        'Cơ sở sản xuất: Số 6 (hoặc số 1), hẻm 34 Nguyễn Lương Bằng, P. Long Hoa, TX Hòa Thành | Cửa hàng trưng bày: Số 02 Đặng Ngọc Chinh, P. Tân Ninh.'
+        'Địa chỉ định vị trên bản đồ: 01 hẻm 32 Nguyễn Lương Bằng, ấp Trường Phú, Long Hoa, Tây Ninh.'
       ],
       productionSteps: [
         '01. Tuyển chọn tinh bột khoai mì thuần khiết và nước sạch tinh lọc hiện đại',
@@ -926,43 +1012,47 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
       ]
     },
     fieldQuiz: {
-      question: 'Bánh tráng Tân Nhiên sở hữu những hạng sao OCOP và địa chỉ cơ sở như thế nào?',
+      question: 'Bánh tráng Tân Nhiên sở hữu những hạng sao OCOP và địa chỉ cơ sở tại đâu?',
       options: [
-        { val: '1', label: 'A. Bánh tráng siêu mỏng đạt OCOP 5 sao Quốc gia (1/2025), 4 dòng bánh tráng trộn đạt OCOP 3 sao; Cơ sở tại đường Nguyễn Lương Bằng (TX Hòa Thành) & Showroom tại đường Đặng Ngọc Chinh (TP Tây Ninh)' },
+        { val: '1', label: 'A. Bánh tráng siêu mỏng đạt OCOP 5 sao Quốc gia (1/2025), 4 dòng bánh tráng trộn đạt OCOP 3 sao tại 01 hẻm 32 Nguyễn Lương Bằng, Long Hoa, Tây Ninh' },
         { val: '2', label: 'B. Chỉ đạt OCOP 1 sao và không có cơ sở ở Tây Ninh' },
         { val: '3', label: 'C. Bánh tráng bắt buộc phải nhúng nước mới dùng được' }
       ],
       correctVal: '1',
-      correctExplain: 'Chính xác! Bánh tráng siêu mỏng Tân Nhiên đạt chuẩn OCOP 5 sao Quốc gia và 4 dòng bánh tráng trộn đạt OCOP 3 sao, với cơ sở sản xuất tại P. Long Hoa và cửa hàng trưng bày tại P. Tân Ninh.',
-      wrongExplain: 'Chưa đúng! Hãy kiểm tra thông tin OCOP 5 sao Quốc gia và 2 địa chỉ cụ thể của Bánh tráng Tân Nhiên nhé.'
+      correctExplain: 'Chính xác! Bánh tráng siêu mỏng Tân Nhiên đạt chuẩn OCOP 5 sao Quốc gia và 4 dòng bánh tráng trộn đạt OCOP 3 sao tại Long Hoa, Tây Ninh.',
+      wrongExplain: 'Chưa đúng! Hãy kiểm tra thông tin OCOP 5 sao Quốc gia và địa chỉ tại đường Nguyễn Lương Bằng, Long Hoa nhé.'
     }
   },
   {
     key: 'shrimpsalt',
-    name: 'Muối tôm Thắng Lợi',
-    shortLabel: 'Muối tôm – Con Tôm',
-    district: 'Xã Châu Thành',
-    coordinates: { x: 21, y: 71 },
+    name: 'Muối ớt Thắng Lợi',
+    shortLabel: 'Muối ớt – Con Tôm',
+    district: 'Phường Tân Ninh',
+    coordinates: { x: 15, y: 69 },
     patrolWaypoints: [
-      { x: 21, y: 71 },
-      { x: 28, y: 65 },
-      { x: 29, y: 76 },
-      { x: 16, y: 77 },
-      { x: 21, y: 71 }
+      { x: 15, y: 69 },
+      { x: 21, y: 63 },
+      { x: 22, y: 74 },
+      { x: 11, y: 75 },
+      { x: 15, y: 69 }
     ],
     mascotKey: 'shrimp',
     mascotName: 'Con Tôm',
-    mascotBadge: 'Muối tôm - Con Tôm',
+    mascotBadge: 'Muối ớt - Con Tôm',
     mascotImage: '/image/mascot-muoi-tom.png',
     icon: '🦐',
-    title: 'Muối Tôm Thắng Lợi (OCOP 3 Sao) – Linh vật Con Tôm',
-    location: '📍 Địa chỉ: 2426, ấp Bình Hòa, Xã Châu Thành, Tỉnh Tây Ninh, Việt Nam',
-    desc: 'Muối tôm Thắng Lợi đạt chuẩn OCOP 3 sao do Cơ sở sản xuất Muối Thắng Lợi tại ấp Bình Hòa, Xã Châu Thành, Tây Ninh chế biến. Sản phẩm tuyển chọn ớt tươi mọng, tôm khô loại 1 và muối hạt tinh khiết, phối trộn theo tỉ lệ vàng gia truyền và sử dụng công nghệ sấy khô hiện đại giúp muối giữ trọn màu sắc tự nhiên, mùi thơm đặc trưng và độ giòn tan.',
+    title: 'Muối Ớt / Muối Tôm Thắng Lợi (OCOP 3 Sao) – Linh vật Con Tôm',
+    location: '📍 Địa chỉ: 2426, đường CMT8, Khu phố 19, Phường Tân Ninh, Tỉnh Tây Ninh',
+    googleMapsAddress: '2426, đường CMT8, Khu phố 19, Phường Tân Ninh, Tỉnh Tây Ninh',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('2426, đường CMT8, Khu phố 19, Phường Tân Ninh, Tỉnh Tây Ninh'),
+    desc: 'Muối ớt – Muối tôm Thắng Lợi đạt chuẩn OCOP 3 sao gắn liền với Di sản văn hóa phi vật thể quốc gia nghề làm muối ớt Tây Ninh. Sản phẩm tuyển chọn ớt tươi mọng, tôm khô loại 1 và muối hạt tinh khiết, phối trộn theo tỉ lệ vàng gia truyền và sấy khô hiện đại giúp hạt muối giữ trọn màu đỏ cam tự nhiên, mùi thơm đặc trưng và độ giòn tan.',
     hasVideo: false,
     productImage: '/image/map-muoitom.jpg',
     profile: {
-      productName: 'Muối Tôm Thắng Lợi Tây Ninh (OCOP 3 Sao)',
-      locality: '2426, ấp Bình Hòa, Xã Châu Thành, Tỉnh Tây Ninh, Việt Nam',
+      productName: 'Muối Ớt / Muối Tôm Thắng Lợi Tây Ninh (OCOP 3 Sao)',
+      locality: '2426, đường CMT8, Khu phố 19, Phường Tân Ninh, Tỉnh Tây Ninh',
       producer: 'Cơ sở sản xuất Muối Thắng Lợi',
       contact: 'ĐT: 0913 161 525 · Email: muoithangloi@gmail.com · Web: muoithangloi.com',
       category: 'Thực phẩm / Gia vị truyền thống (OCOP 3 Sao)',
@@ -973,7 +1063,7 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     documentarySummary: {
       duration: '02:05',
       highlights: [
-        'Quy trình 3 bước khép kín tại Cơ sở sản xuất Muối Thắng Lợi (2426, ấp Bình Hòa, Xã Châu Thành, Tây Ninh).',
+        'Quy trình 3 bước khép kín tại Cơ sở sản xuất Muối Thắng Lợi (2426, đường CMT8, Khu phố 19, Phường Tân Ninh, Tỉnh Tây Ninh).',
         'Công nghệ sấy khô hiện đại giúp giữ trọn màu sắc tự nhiên, mùi thơm đặc trưng và độ giòn tan.'
       ],
       productionSteps: [
@@ -983,15 +1073,75 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
       ]
     },
     fieldQuiz: {
-      question: 'Quy trình 3 bước sản xuất Muối tôm Thắng Lợi (OCOP 3 sao) tại Xã Châu Thành gồm những công đoạn nào?',
+      question: 'Quy trình 3 bước sản xuất Muối ớt / Muối tôm Thắng Lợi (OCOP 3 sao) gồm những công đoạn nào?',
       options: [
         { val: '1', label: 'A. Tuyển chọn nguyên liệu tươi sạch -> Sơ chế & chế biến theo tỉ lệ vàng gia truyền -> Công nghệ sấy khô hiện đại' },
         { val: '2', label: 'B. Dùng phẩm màu công nghiệp để tạo màu đỏ cho muối' },
-        { val: '3', label: 'C. Chỉ dùng muối trắng không phối trộn tôm khô và ớt tươi' }
+        { val: '3', label: 'C. Chỉ dùng muối trắng không phối trộn ớt tươi và gia vị' }
       ],
       correctVal: '1',
-      correctExplain: 'Chính xác! Cơ sở Muối Thắng Lợi (ấp Bình Hòa, Xã Châu Thành) áp dụng quy trình 3 bước chuẩn mực giúp muối giòn tan, thơm ngon chuẩn OCOP 3 sao.',
-      wrongExplain: 'Chưa đúng! Hãy xem lại quy trình 3 bước (Tuyển chọn -> Tỉ lệ vàng -> Sấy khô hiện đại) của Muối tôm Thắng Lợi nhé.'
+      correctExplain: 'Chính xác! Cơ sở Muối Thắng Lợi áp dụng quy trình 3 bước chuẩn mực giúp muối giòn tan, thơm ngon chuẩn OCOP 3 sao.',
+      wrongExplain: 'Chưa đúng! Hãy xem lại quy trình 3 bước (Tuyển chọn -> Tỉ lệ vàng -> Sấy khô hiện đại) của Muối Thắng Lợi nhé.'
+    }
+  },
+  {
+    key: 'herbaltea',
+    name: 'Trà Hoàn Ngọc',
+    shortLabel: 'Trà Hoàn Ngọc – Con Hươu',
+    district: 'Phường Tân Ninh',
+    coordinates: { x: 38, y: 76 },
+    patrolWaypoints: [
+      { x: 38, y: 76 },
+      { x: 44, y: 70 },
+      { x: 45, y: 81 },
+      { x: 33, y: 81 },
+      { x: 38, y: 76 }
+    ],
+    mascotKey: 'deer',
+    mascotName: 'Con Hươu',
+    mascotBadge: 'Trà Hoàn Ngọc - Con Hươu',
+    mascotImage: '/image/mascot-tra-hoan-ngoc.png',
+    icon: '🍵',
+    title: 'Trà Hoàn Ngọc 7 Nga Tây Ninh – Linh vật Hươu Sao Thảo Dược',
+    location: '📍 Địa chỉ: 7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
+    googleMapsAddress: '7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('7 Nga Tây Ninh, Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh'),
+    desc: 'Trà Hoàn Ngọc 7 Nga Tây Ninh là thương hiệu trà thảo dược nổi tiếng của tỉnh Tây Ninh, chế biến từ lá và rễ cây dược liệu Hoàn Ngọc trồng theo quy trình sạch chuẩn hóa. Sản phẩm giàu hoạt chất sinh học tự nhiên (flavonoid, triterpenoid), mang hương thơm thảo mộc dịu mát, giúp thanh nhiệt, giải độc và tăng cường sức đề kháng.',
+    hasVideo: false,
+    productImage: '/image/map-trahoanngoc.jpg',
+    profile: {
+      productName: 'Trà Thảo Dược Hoàn Ngọc 7 Nga Tây Ninh (OCOP 4 Sao)',
+      locality: '7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
+      producer: 'Doanh nghiệp Tư nhân / Công ty TNHH Hoàn Ngọc 7 Nga Tây Ninh',
+      contact: 'Địa chỉ: Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Phường Tân Ninh, Tỉnh Tây Ninh',
+      category: 'Đồ uống / Dược liệu & Sản phẩm từ dược liệu (OCOP 4 Sao)',
+      ocopRating: 'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh (Tiềm năng 5 sao)',
+      decisionCode: 'Chứng nhận ISO 22000 / HACCP & Sản phẩm OCOP tỉnh Tây Ninh'
+    },
+    documentarySummary: {
+      duration: '02:15',
+      highlights: [
+        'Chiết xuất và sấy lạnh khép kín từ vùng trồng cây dược liệu Hoàn Ngọc sạch tại Tây Ninh, không phụ gia hóa chất.',
+        'Sản phẩm tiêu biểu thuộc nhóm ngành Đồ uống & Dược liệu của chương trình OCOP tỉnh Tây Ninh.'
+      ],
+      productionSteps: [
+        '01. Thu hái lá và rễ cây Hoàn Ngọc đạt độ tuổi dược tính tối ưu từ vùng trồng chuẩn hóa',
+        '02. Rửa ozon, sấy thăng hoa / sấy nhiệt thấp khép kín giữ trọn hoạt chất quý tự nhiên',
+        '03. Đóng gói túi lọc tiện lợi đạt chuẩn ISO 22000 và dán tem chứng nhận OCOP Tây Ninh'
+      ]
+    },
+    fieldQuiz: {
+      question: 'Trà Hoàn Ngọc 7 Nga Tây Ninh thuộc nhóm ngành hàng OCOP nào và có địa chỉ tại đâu?',
+      options: [
+        { val: '1', label: 'A. Nhóm Đồ uống / Dược liệu OCOP – Địa chỉ: Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Tân Ninh, Tây Ninh' },
+        { val: '2', label: 'B. Nhóm Vật liệu xây dựng công nghiệp' },
+        { val: '3', label: 'C. Nước ngọt có ga pha phẩm màu nhân tạo' }
+      ],
+      correctVal: '1',
+      correctExplain: 'Chính xác! Hươu Sao chúc mừng bạn đã xác định đúng Trà Hoàn Ngọc 7 Nga thuộc nhóm Đồ uống & Dược liệu OCOP tại KP Hiệp Nghĩa, Tân Ninh, Tây Ninh.',
+      wrongExplain: 'Chưa đúng! Hãy xem lại thông tin nhóm ngành Đồ uống / Dược liệu và địa chỉ của Trà Hoàn Ngọc 7 Nga nhé.'
     }
   },
   {
@@ -999,13 +1149,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Yến sào Yến Loan',
     shortLabel: 'Yến sào – Con Yến',
     district: 'Phường Tân Ninh',
-    coordinates: { x: 51, y: 69 },
+    coordinates: { x: 62, y: 67 },
     patrolWaypoints: [
-      { x: 51, y: 69 },
-      { x: 58, y: 62 },
-      { x: 59, y: 74 },
-      { x: 45, y: 74 },
-      { x: 51, y: 69 }
+      { x: 62, y: 67 },
+      { x: 68, y: 61 },
+      { x: 69, y: 72 },
+      { x: 57, y: 73 },
+      { x: 62, y: 67 }
     ],
     mascotKey: 'swallow',
     mascotName: 'Con Yến',
@@ -1013,14 +1163,18 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     mascotImage: '/image/mascot-yen-sao.png',
     icon: '🐦',
     title: 'Yến Sào Yến Loan (OCOP 4 Sao Giai Đoạn 2026–2029) – Linh vật Chim Yến',
-    location: '📍 Địa chỉ: 116B Nguyễn Chí Thanh, Khu phố 2, Phường 3 (Phường Tân Ninh), Thành phố Tây Ninh, Tỉnh Tây Ninh',
+    location: '📍 Địa chỉ: 116B Nguyễn Chí Thanh, Khu phố 2, Tân Ninh, Tây Ninh',
+    googleMapsAddress: '116B Nguyễn Chí Thanh, Khu phố 2, Tân Ninh, Tây Ninh',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('116B Nguyễn Chí Thanh, Khu phố 2, Tân Ninh, Tây Ninh'),
     desc: 'Yến Sào Yến Loan (Công ty TNHH Loan Phát Huy) hiện có 1 sản phẩm đạt chứng nhận OCOP 4 sao: Yến sào sơ chế - thương hiệu Yến sào Yến Loan (dòng tổ yến sạch làm sạch lông thủ công). Sản phẩm được công nhận đạt chuẩn OCOP 4 sao lần đầu vào năm 2022, sau đó tiếp tục được đánh giá gia hạn và duy trì hạng 4 sao cho giai đoạn 2026 – 2029.',
     hasVideo: false,
     productImage: '/image/map-yensao.jpg',
     bottomImage: '/image/map-yensao1.jpg',
     profile: {
       productName: 'Yến sào sơ chế – thương hiệu Yến sào Yến Loan (dòng tổ yến sạch làm sạch lông thủ công)',
-      locality: '116B Nguyễn Chí Thanh, Khu phố 2, Phường 3 (Phường Tân Ninh), TP. Tây Ninh',
+      locality: '116B Nguyễn Chí Thanh, Khu phố 2, Tân Ninh, Tây Ninh',
       producer: 'Công ty TNHH Loan Phát Huy (Hoạt động từ năm 2016)',
       contact: 'ĐT: 0939 431 486 - 0919 398 768 · Hotline: 0793 392 959 / 0919 392 959 · Email: yensaoyenloan@gmail.com',
       category: 'Thực phẩm bổ dưỡng cao cấp (OCOP 4 Sao)',
@@ -1057,13 +1211,13 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     name: 'Nhang',
     shortLabel: 'Nhang – Con Rồng',
     district: 'Phường Long Hoa',
-    coordinates: { x: 81, y: 71 },
+    coordinates: { x: 85, y: 75 },
     patrolWaypoints: [
-      { x: 81, y: 71 },
-      { x: 86, y: 64 },
-      { x: 74, y: 64 },
-      { x: 75, y: 76 },
-      { x: 81, y: 71 }
+      { x: 85, y: 75 },
+      { x: 89, y: 68 },
+      { x: 80, y: 69 },
+      { x: 81, y: 80 },
+      { x: 85, y: 75 }
     ],
     mascotKey: 'dragon',
     mascotName: 'Con Rồng',
@@ -1071,16 +1225,20 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     mascotImage: '/image/mascot-nhang.png',
     icon: '🐉',
     title: 'Nhang Vạn Linh Hương (OCOP 3 Sao) – Linh vật Rồng Nhỏ Cát Tường',
-    location: '📍 Địa chỉ mới: Số 68, đường số 34 Trần Phú, khu phố Long Hải, Phường Long Hoa, thị xã Hòa Thành, tỉnh Tây Ninh',
+    location: '📍 Địa chỉ: 68 Đường số 34 Trần Phú, ấp Long Hải, Long Hoa, Tây Ninh',
+    googleMapsAddress: '68 Đường số 34 Trần Phú, ấp Long Hải, Long Hoa, Tây Ninh',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('68 Đường số 34 Trần Phú, ấp Long Hải, Long Hoa, Tây Ninh'),
     desc: 'Cơ sở Vạn Linh Hương tại Phường Long Hoa có 3 dòng sản phẩm chủ lực được tỉnh Tây Ninh công nhận đạt chuẩn OCOP 3 sao: Nhang Vạn Linh Hương Phật Bà Tây Bổ Đà Sơn (bột đinh hương / lá tràm trà tự nhiên Đảo Nhím hồ Dầu Tiếng), Nhang Vạn Linh Hương hương quế thượng hạng (bột vỏ quế tự nhiên) và Nhang Vạn Linh Hương gỗ tùng trầm (gỗ tùng và trầm hương tự nhiên). Đóng gói hộp lục giác trung, lục giác đại với kích thước 3 tấc hoặc 4 tấc.',
     hasVideo: true,
     videoSrc: '/image/nhang.mov',
     bottomImage: '/image/map-nhang.jpg',
     profile: {
       productName: 'Nhang Vạn Linh Hương (3 Dòng Sản Phẩm Đạt Chuẩn OCOP 3 Sao)',
-      locality: 'Số 68, đường số 34 Trần Phú, khu phố Long Hải, Phường Long Hoa, thị xã Hòa Thành, tỉnh Tây Ninh',
-      producer: 'Cơ sở nhang Vạn Linh Hương',
-      contact: 'facebook.com/nhangthiennhienVanLinhHuong',
+      locality: '68 Đường số 34 Trần Phú, ấp Long Hải, Long Hoa, Tây Ninh',
+      producer: 'Cơ sở nhang thiên nhiên Vạn Linh Hương',
+      contact: 'ĐT: 0778 070 070 · Web: nhangvanlinhhuong.com.vn',
       category: 'Thủ công mỹ nghệ / Quà lưu niệm văn hóa (OCOP 3 Sao)',
       ocopRating: 'Đạt chuẩn OCOP 3 sao tỉnh Tây Ninh',
       decisionCode: 'QĐ công nhận sản phẩm OCOP 3 sao tỉnh Tây Ninh',
@@ -1158,8 +1316,8 @@ export const REPOSITORY_PRODUCTS: ProductRepositoryItem[] = [
     mascotKey: 'caterpillar',
     mascotName: 'Mãng cầu – Con Sâu',
     mascotImage: '/image/mascot-mang-cau.png',
-    location: 'Số 1 Phạm Công Khiêm, Xã Tân Châu & Xã Tân Phú (vùng trồng Phường Bình Minh – Phường Tân Ninh), tỉnh Tây Ninh',
-    producer: 'Hợp tác xã Dịch vụ nông nghiệp Minh Trung',
+    location: 'Số 11/181, đường ĐT.785, tổ 21, ấp Tân Trung B, xã Tân Phú, tỉnh Tây Ninh',
+    producer: 'Hợp tác xã Dịch vụ nông nghiệp Minh Trung / Vùng trồng Xã Tân Phú',
     category: 'Thực phẩm',
     ocop: 'OCOP 4 sao (Chứng nhận VietGAP & Chỉ dẫn địa lý)',
     stars: 4,
@@ -1191,7 +1349,7 @@ export const REPOSITORY_PRODUCTS: ProductRepositoryItem[] = [
     mascotKey: 'squirrel',
     mascotName: 'Bánh tráng – Con Sóc',
     mascotImage: '/image/mascot-banh-trang.png',
-    location: '• Cơ sở sản xuất: Số 6 (hoặc số 1), hẻm 34, đường Nguyễn Lương Bằng, phường Long Hoa, thị xã Hòa Thành, tỉnh Tây Ninh.\n• Cửa hàng trưng bày/phân phối tại Tây Ninh: Số 02, Đặng Ngọc Chinh, Khu phố 1, Phường Tân Ninh, Tây Ninh',
+    location: '01 hẻm 32 Nguyễn Lương Bằng, ấp Trường Phú, Long Hoa, Tây Ninh',
     producer: 'Công ty TNHH Tân Nhiên',
     category: 'Thực phẩm',
     ocop: 'OCOP 5 Sao Cấp Quốc Gia & OCOP 3 Sao Cấp Tỉnh',
@@ -1218,13 +1376,13 @@ export const REPOSITORY_PRODUCTS: ProductRepositoryItem[] = [
   },
   {
     key: 'shrimpsalt',
-    name: 'MUỐI TÔM THẮNG LỢI',
-    header: '🦐 HỒ SƠ: MUỐI TÔM THẮNG LỢI – OCOP 3 SAO (LINH VẬT CON TÔM)',
+    name: 'MUỐI ỚT / MUỐI TÔM THẮNG LỢI',
+    header: '🦐 HỒ SƠ: MUỐI ỚT / MUỐI TÔM THẮNG LỢI – OCOP 3 SAO (LINH VẬT CON TÔM)',
     icon: '🦐',
     mascotKey: 'shrimp',
-    mascotName: 'Muối tôm – Con Tôm',
+    mascotName: 'Muối ớt – Con Tôm',
     mascotImage: '/image/mascot-muoi-tom.png',
-    location: '2426, ấp Bình Hòa, Xã Châu Thành, Tỉnh Tây Ninh, Việt Nam',
+    location: '2426, đường CMT8, Khu phố 19, Phường Tân Ninh, Tỉnh Tây Ninh',
     producer: 'Cơ sở sản xuất Muối Thắng Lợi',
     category: 'Thực phẩm',
     ocop: 'OCOP 3 sao (Chứng nhận chất lượng tỉnh Tây Ninh)',
@@ -1256,7 +1414,7 @@ export const REPOSITORY_PRODUCTS: ProductRepositoryItem[] = [
     mascotKey: 'swallow',
     mascotName: 'Yến sào – Con Yến',
     mascotImage: '/image/mascot-yen-sao.png',
-    location: '116B Nguyễn Chí Thanh, Khu phố 2, Phường 3 (Phường Tân Ninh), Thành phố Tây Ninh, Tỉnh Tây Ninh',
+    location: '116B Nguyễn Chí Thanh, Khu phố 2, Tân Ninh, Tây Ninh',
     producer: 'Công ty TNHH Loan Phát Huy (Hoạt động từ năm 2016)',
     category: 'Thực phẩm',
     ocop: 'OCOP 4 sao (Duy trì gia hạn giai đoạn 2026 – 2029)',
@@ -1305,7 +1463,7 @@ export const REPOSITORY_PRODUCTS: ProductRepositoryItem[] = [
     ],
     verificationChecklist: [
       'Xác nhận tem OCOP 3 sao trên các hộp lục giác Nhang Vạn Linh Hương',
-      'Kiểm tra địa chỉ cơ sở sản xuất tại Số 68, đường số 34 Trần Phú, Phường Long Hoa, TX Hòa Thành, Tây Ninh',
+      'Kiểm tra địa chỉ cơ sở sản xuất tại 68 Đường số 34 Trần Phú, ấp Long Hải, Long Hoa, Tây Ninh',
       'Đối chiếu 3 dòng sản phẩm OCOP: Phật Bà Tây Bổ Đà Sơn, Hương quế thượng hạng và Gỗ tùng trầm'
     ],
     qrCodeData: {
@@ -1313,6 +1471,70 @@ export const REPOSITORY_PRODUCTS: ProductRepositoryItem[] = [
       mfgDate: '10/09/2026',
       expDate: '10/09/2029',
       standard: 'TCCS 01:2025/VLH / OCOP 3 Sao Tây Ninh'
+    }
+  },
+  {
+    key: 'cashew',
+    name: 'HẠT ĐIỀU TÂY NINH',
+    header: '🥜 HỒ SƠ: HẠT ĐIỀU RANG MUỐI TÂY NINH (LINH VẬT CON THỎ)',
+    icon: '🥜',
+    mascotKey: 'rabbit',
+    mascotName: 'Hạt điều – Con Thỏ',
+    mascotImage: '/image/mascot-hat-dieu.png',
+    location: 'Khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh)',
+    producer: 'Cơ sở chế biến Hạt điều OCOP khu vực Ninh Hưng 2 – Tây Ninh',
+    category: 'Thực phẩm',
+    ocop: 'Sản phẩm OCOP tiêu biểu tỉnh Tây Ninh (3 – 4 sao)',
+    stars: 4,
+    decisionNumber: 'Chứng nhận ATTP & Sản phẩm OCOP tỉnh Tây Ninh',
+    desc: 'Hạt điều rang muối đặc sản khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh) được chọn lọc từ nguồn hạt điều chín mẩy, rang muối tinh khiết giữ nguyên lớp vỏ lụa mỏng, vị béo bùi tự nhiên, giòn tan và giàu dinh dưỡng.',
+    highlights: [
+      'Tuyển chọn hạt điều chắc nhân, đồng đều kích cỡ từ vùng nguyên liệu Tây Ninh',
+      'Rang muối truyền thống giữ nguyên vỏ lụa, không dùng chất bảo quản hay phẩm màu',
+      'Địa chỉ định vị: Khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh)'
+    ],
+    verificationChecklist: [
+      'Kiểm tra hũ/túi đóng gói niêm phong kín, hạt điều nguyên vẹn không ẩm mốc',
+      'Xác minh nhãn mác ghi rõ cơ sở tại Khu vực Ninh Hưng 2 (phường Ninh Thạnh / xã Chà Là, Tây Ninh)',
+      'Kiểm tra ngày sản xuất, hạn sử dụng và tem chứng nhận OCOP trên bao bì'
+    ],
+    qrCodeData: {
+      batchCode: 'LOT-HD-2026-10',
+      mfgDate: '15/10/2026',
+      expDate: '15/10/2027',
+      standard: 'ATTP / OCOP Tây Ninh'
+    }
+  },
+  {
+    key: 'herbaltea',
+    name: 'TRÀ HOÀN NGỌC 7 NGA',
+    header: '🍵 HỒ SƠ: TRÀ THẢO DƯỢC HOÀN NGỌC 7 NGA – OCOP 4 SAO (LINH VẬT CON HƯƠU)',
+    icon: '🍵',
+    mascotKey: 'deer',
+    mascotName: 'Trà Hoàn Ngọc – Con Hươu',
+    mascotImage: '/image/mascot-tra-hoan-ngoc.png',
+    location: '7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
+    producer: 'Doanh nghiệp Tư nhân / Công ty TNHH Hoàn Ngọc 7 Nga Tây Ninh',
+    category: 'Đồ uống & Dược liệu',
+    ocop: 'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh (Nhóm Đồ uống / Dược liệu)',
+    stars: 4,
+    decisionNumber: 'Chứng nhận ISO 22000 / HACCP & Sản phẩm OCOP 4 sao tỉnh Tây Ninh',
+    desc: 'Trà Hoàn Ngọc 7 Nga Tây Ninh được sản xuất từ lá và rễ cây dược liệu Hoàn Ngọc nuôi trồng sạch tại Tây Ninh, ứng dụng dây chuyền sấy khép kín hiện đại giúp giữ trọn hoạt chất quý flavonoid và triterpenoid, hỗ trợ thanh nhiệt và bảo vệ sức khỏe.',
+    highlights: [
+      'Chế biến từ nguồn dược liệu cây Hoàn Ngọc sạch chuẩn hóa của thương hiệu 7 Nga Tây Ninh',
+      'Quy trình sản xuất đạt tiêu chuẩn quốc tế ISO 22000, không chất bảo quản tổng hợp',
+      'Địa chỉ chính thức: Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Phường Tân Ninh, Tỉnh Tây Ninh'
+    ],
+    verificationChecklist: [
+      'Kiểm tra logo thương hiệu Trà Hoàn Ngọc 7 Nga Tây Ninh và tem OCOP 4 sao trên vỏ hộp',
+      'Xác minh địa chỉ Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Tân Ninh, Tây Ninh',
+      'Kiểm tra màng co niêm phong hộp trà, số lô sản xuất và hạn sử dụng'
+    ],
+    qrCodeData: {
+      batchCode: 'LOT-THN-2026-11',
+      mfgDate: '01/11/2026',
+      expDate: '01/11/2028',
+      standard: 'ISO 22000 / OCOP 4 Sao Tây Ninh'
     }
   }
 ];

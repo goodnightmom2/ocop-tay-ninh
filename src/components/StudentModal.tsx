@@ -160,13 +160,13 @@ export function StudentModal({
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-slate-500">Trạm 2: Bản đồ</div>
               <div className="text-base font-extrabold text-slate-900 font-mono-code">
-                {progress.mapPinsVisited.length}/6 điểm ghim
+                {progress.mapPinsVisited.length}/8 điểm ghim
               </div>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-slate-500">Trạm 3: Kho sản phẩm</div>
               <div className="text-base font-extrabold text-slate-900 font-mono-code">
-                {progress.repoProductsViewed.length}/6 hồ sơ
+                {progress.repoProductsViewed.length}/8 hồ sơ
               </div>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">

@@ -202,43 +202,45 @@ export function MapView({ onNavigateStation }: MapViewProps) {
       {/* TIÊU ĐỀ TRANG BẢN ĐỒ */}
       <header className="text-center space-y-3">
         <div className="text-xs font-semibold text-emerald-800 tracking-wide">
-          🗺️ TRẠM 2 · BẢN ĐỒ SỐ TƯƠNG TÁC 6 SẢN PHẨM & 6 LINH VẬT OCOP TÂY NINH
+          🗺️ TRẠM 2 · BẢN ĐỒ SỐ TƯƠNG TÁC 8 SẢN PHẨM & 8 LINH VẬT OCOP TÂY NINH
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 font-serif-display italic">
-          Bản Đồ Hành Trình 6 Tinh Hoa OCOP Tây Ninh
+          Bản Đồ Hành Trình 8 Tinh Hoa OCOP Tây Ninh
         </h1>
         <p className="text-sm sm:text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
-          Bấm vào từng sản phẩm hoặc linh vật (<strong>Mật ong – Con Ong</strong>, <strong>Mãng cầu – Con Sâu</strong>, <strong>Bánh tráng – Con Sóc</strong>, <strong>Muối tôm – Con Tôm</strong>, <strong>Yến sào – Con Yến</strong>, <strong>Nhang – Con Rồng</strong>) để xem linh vật di chuyển trên bản đồ lớn và vẽ đường đi kết nối từ sản phẩm hiện tại sang sản phẩm tiếp theo!
+          Bấm vào bất kỳ sản phẩm nào (<strong>Mật ong</strong>, <strong>Mãng cầu</strong>, <strong>Hạt điều</strong>, <strong>Bánh tráng</strong>, <strong>Muối ớt</strong>, <strong>Trà Hoàn Ngọc</strong>, <strong>Yến sào</strong>, <strong>Nhang</strong>) để <strong>chuyển trang mở định vị Google Maps</strong> tương ứng với địa chỉ thực tế và khám phá hành trình trên bản đồ!
         </p>
       </header>
 
-      {/* BẢNG MINH HỌA 6 LINH VẬT & 6 SẢN PHẨM (/image/ocop-6-animals.png) */}
+      {/* BẢNG MINH HỌA 8 LINH VẬT & 8 SẢN PHẨM */}
       <section className="bg-white/95 border border-amber-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs sm:text-sm font-extrabold text-amber-900">
-            ✨ BỘ 6 LINH VẬT ĐỒNG HÀNH CÙNG 6 ĐẶC SẢN OCOP TÂY NINH (Bấm vào thẻ bất kỳ để di chuyển trên Bản đồ to)
+            ✨ BỘ 8 LINH VẬT ĐỒNG HÀNH CÙNG 8 ĐẶC SẢN OCOP TÂY NINH (Bấm vào sản phẩm để mở Google Maps vị trí thực tế)
           </div>
-          <span className="text-xs text-slate-500">
-            Cập nhật địa danh hành chính mới tỉnh Tây Ninh
+          <span className="text-xs text-emerald-800 font-semibold">
+            📍 Chuyển trang trực tiếp sang Google Maps
           </span>
         </div>
 
-        {/* 6 Thẻ Con Vật Tương Tác Trực Tiếp */}
-        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
+        {/* 8 Thẻ Sản Phẩm & Linh Vật Tương Tác Trực Tiếp -> Mở Google Maps */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {MAP_PRODUCT_PINS.map((pin) => {
             const isSelected = pin.key === selectedPinKey;
             return (
-              <button
+              <a
                 key={pin.key}
-                type="button"
+                href={pin.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => handleSelectPin(pin.key)}
-                className={`group text-left rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 border-2 transition-all cursor-pointer flex flex-col justify-between ${
+                className={`group text-left rounded-xl sm:rounded-2xl p-2 sm:p-3 border-2 transition-all cursor-pointer flex flex-col justify-between no-underline ${
                   isSelected
                     ? 'bg-amber-50 border-amber-500 shadow-md -translate-y-0.5'
                     : 'bg-white border-slate-200 hover:border-emerald-600 hover:bg-slate-50'
                 }`}
               >
-                <div className="rounded-lg sm:rounded-xl overflow-hidden border border-amber-200/70 h-20 sm:h-28 bg-amber-50/40 mb-1.5 p-1">
+                <div className="rounded-lg sm:rounded-xl overflow-hidden border border-amber-200/70 h-24 sm:h-32 bg-amber-50/40 mb-2 p-1">
                   <img
                     src={pin.mascotImage}
                     alt={pin.shortLabel}
@@ -247,17 +249,21 @@ export function MapView({ onNavigateStation }: MapViewProps) {
                   />
                 </div>
                 <div>
-                  <div className="text-[11px] sm:text-xs font-extrabold text-slate-900 truncate">
+                  <div className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
                     {pin.name}
                   </div>
-                  <div className="text-[9px] sm:text-[11px] font-bold text-amber-800 truncate">
+                  <div className="text-[10px] sm:text-xs font-bold text-amber-800 truncate">
                     – {pin.mascotName} –
                   </div>
-                  <div className="text-[10px] text-slate-500 truncate mt-0.5">
-                    {pin.district}
+                  <div className="text-[10px] text-slate-600 truncate mt-0.5" title={pin.googleMapsAddress}>
+                    {pin.googleMapsAddress}
+                  </div>
+                  <div className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 group-hover:text-emerald-950">
+                    <span>📍 Mở Google Maps</span>
+                    <span aria-hidden="true">↗</span>
                   </div>
                 </div>
-              </button>
+              </a>
             );
           })}
         </div>
@@ -425,25 +431,28 @@ export function MapView({ onNavigateStation }: MapViewProps) {
 
           {/* Nhãn góc trên Bản đồ to */}
           <div className="absolute top-2 left-2 sm:top-3.5 sm:left-4 z-20 bg-white/95 backdrop-blur-sm px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-extrabold text-emerald-950 border border-emerald-200 shadow-xs">
-            🗺️ Bản đồ OCOP Tây Ninh <span className="hidden sm:inline">(6 trạm đặc sản & linh vật)</span>
+            🗺️ Bản đồ OCOP Tây Ninh <span className="hidden sm:inline">(8 trạm đặc sản · Bấm vào trạm để mở Google Maps)</span>
           </div>
 
-          {/* 6 TRẠM SẢN PHẨM KÈM HÌNH CON VẬT TRÊN BẢN ĐỒ TO */}
+          {/* 8 TRẠM SẢN PHẨM KÈM HÌNH CON VẬT TRÊN BẢN ĐỒ TO -> BẤM MỞ TRỰC TIẾP GOOGLE MAPS */}
           {MAP_PRODUCT_PINS.map((pin) => {
             const isActive = pin.key === selectedPinKey;
             const isOrigin = previousPinKey === pin.key && pin.key !== selectedPinKey;
             const shortName = pin.shortLabel.split('–')[0].trim();
             return (
-              <button
+              <a
                 key={pin.key}
-                type="button"
+                href={pin.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => handleSelectPin(pin.key)}
                 style={{
                   left: `${pin.coordinates.x}%`,
                   top: `${pin.coordinates.y}%`
                 }}
-                aria-label={`Điểm ghim ${pin.name} - ${pin.mascotName} tại ${pin.district}`}
-                className={`-translate-x-1/2 -translate-y-1/2 absolute flex flex-col sm:flex-row items-center sm:gap-2.5 p-1 sm:p-2 sm:pr-3.5 rounded-xl sm:rounded-2xl border-2 transition-all duration-150 cursor-pointer ${
+                aria-label={`Mở vị trí Google Maps của ${pin.name} - ${pin.googleMapsAddress}`}
+                title={`Bấm để mở Google Maps: ${pin.googleMapsAddress}`}
+                className={`-translate-x-1/2 -translate-y-1/2 absolute flex flex-col sm:flex-row items-center sm:gap-2 p-1 sm:p-2 sm:pr-3 rounded-xl sm:rounded-2xl border-2 transition-all duration-150 cursor-pointer no-underline sm:max-w-[185px] ${
                   isActive
                     ? 'bg-emerald-900 text-white border-amber-300 shadow-xl ring-2 sm:ring-4 ring-amber-400/50 scale-105 z-25'
                     : isOrigin
@@ -452,14 +461,14 @@ export function MapView({ onNavigateStation }: MapViewProps) {
                 }`}
               >
                 <div className="relative shrink-0">
-                  <MascotAvatar mascot={pin.mascotKey} className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl border border-white/60" />
+                  <MascotAvatar mascot={pin.mascotKey} className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl border border-white/60" />
                   <span className="sm:hidden absolute -bottom-1 -right-1 text-[10px] leading-none">
                     {pin.icon}
                   </span>
                 </div>
 
                 {/* Tên hiển thị trên điện thoại (gọn gàng, không bị chồng đè) */}
-                <div className="sm:hidden text-center mt-0.5 max-w-[56px]">
+                <div className="sm:hidden text-center mt-0.5 max-w-[54px]">
                   <div className={`text-[9px] font-black truncate leading-tight ${isActive ? 'text-amber-200' : 'text-slate-900'}`}>
                     {shortName}
                   </div>
@@ -468,28 +477,28 @@ export function MapView({ onNavigateStation }: MapViewProps) {
                   </div>
                 </div>
 
-                {/* Tên hiển thị trên máy tính (đầy đủ chi tiết) */}
-                <div className="hidden sm:block text-left">
-                  <div className="text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
+                {/* Tên hiển thị trên máy tính */}
+                <div className="hidden sm:block text-left min-w-0">
+                  <div className="text-xs font-extrabold flex items-center gap-1 truncate">
                     <span>{pin.icon}</span>
-                    <span>{pin.name}</span>
+                    <span className="truncate">{pin.name}</span>
                   </div>
                   <div
-                    className={`text-[10px] font-bold whitespace-nowrap ${
+                    className={`text-[10px] font-bold truncate ${
                       isActive ? 'text-amber-300' : 'text-amber-800'
                     }`}
                   >
-                    {pin.mascotName}
+                    {pin.mascotName} · Google Maps ↗
                   </div>
                   <div
-                    className={`text-[9px] font-medium whitespace-nowrap ${
+                    className={`text-[9px] font-medium truncate ${
                       isActive ? 'text-emerald-100' : 'text-slate-500'
                     }`}
                   >
                     {pin.district}
                   </div>
                 </div>
-              </button>
+              </a>
             );
           })}
 
@@ -636,9 +645,15 @@ export function MapView({ onNavigateStation }: MapViewProps) {
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
                     {activePin.title}
                   </h3>
-                  <p className="text-xs font-semibold text-emerald-800 mt-1 whitespace-pre-line">
-                    {activePin.location}
-                  </p>
+                  <a
+                    href={activePin.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 underline mt-1 whitespace-pre-line"
+                  >
+                    <span>{activePin.location}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </div>
 
@@ -690,7 +705,22 @@ export function MapView({ onNavigateStation }: MapViewProps) {
                   </span>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={activePin.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      logEvent(
+                        `MO_GOOGLE_MAPS_${activePin.key.toUpperCase()}`,
+                        `Mở Google Maps: ${activePin.googleMapsAddress}`
+                      )
+                    }
+                    className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer no-underline inline-flex items-center gap-1.5 shadow-xs"
+                  >
+                    <span>🗺️ MỞ VỊ TRÍ TRÊN GOOGLE MAPS</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                   <button
                     type="button"
                     onClick={() => {

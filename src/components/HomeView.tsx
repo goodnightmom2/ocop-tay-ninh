@@ -232,7 +232,7 @@ export function HomeView({
             </p>
           </div>
           <div className="text-xs text-slate-500 font-mono-code">
-            Đã hoàn thành Trạm 1: {progress.investigationCompleted ? '1/1' : '0/1'} · Đã mở bản đồ: {progress.mapPinsVisited.length}/6
+            Đã hoàn thành Trạm 1: {progress.investigationCompleted ? '1/1' : '0/1'} · Đã mở bản đồ: {progress.mapPinsVisited.length}/8
           </div>
         </div>
 
@@ -276,22 +276,22 @@ export function HomeView({
               <div className="rounded-2xl overflow-hidden mb-4 border border-slate-200/80 aspect-[16/10] bg-amber-50/30 flex items-center justify-center p-1 shadow-xs">
                 <img
                   src="/image/ocop-6-animals.png"
-                  alt="Bản đồ OCOP 6 Sản phẩm & 6 Con vật"
+                  alt="Bản đồ OCOP 8 Sản phẩm & 8 Linh vật"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain block hover:scale-102 transition-transform duration-300"
                 />
               </div>
               <div className="text-xs text-emerald-800 font-semibold mb-1">
-                Trạm 2 · Bản đồ lớn 6 sản phẩm & đường đi di chuyển
+                Trạm 2 · Bản đồ lớn 8 sản phẩm & định vị Google Maps
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">Bản đồ OCOP</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                Khám phá 6 linh vật & 6 sản phẩm (Mật ong – Con Ong, Mãng cầu – Con Sâu, Bánh tráng – Con Sóc, Muối tôm – Con Tôm, Yến sào – Con Yến, Nhang – Con Rồng) di chuyển và nối đường đi trên bản đồ lớn.
+                Khám phá 8 linh vật & 8 đặc sản (Mật ong, Mãng cầu, Hạt điều, Bánh tráng, Muối ớt, Trà Hoàn Ngọc, Yến sào, Nhang) và bấm chuyển trang trực tiếp sang vị trí thực tế trên Google Maps.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-3 border-t border-slate-100">
               <span className="text-xs text-slate-500">
-                Đã khám phá {progress.mapPinsVisited.length}/6 điểm ghim
+                Đã khám phá {progress.mapPinsVisited.length}/8 điểm ghim
               </span>
               <button
                 type="button"
@@ -315,16 +315,16 @@ export function HomeView({
                 />
               </div>
               <div className="text-xs text-emerald-800 font-semibold mb-1">
-                Trạm 3 · Thư viện số 6 sản phẩm & 6 linh vật OCOP
+                Trạm 3 · Thư viện số 8 sản phẩm & 8 linh vật OCOP
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">Kho sản phẩm</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                Tra cứu đầy đủ 6 hồ sơ chuẩn hóa: Mật ong (Con Ong), Mãng cầu (Con Sâu), Bánh tráng (Con Sóc), Muối tôm (Con Tôm), Yến sào (Con Yến) và Nhang (Con Rồng).
+                Tra cứu đầy đủ 8 hồ sơ chuẩn hóa: Mật ong, Mãng cầu, Hạt điều, Bánh tráng, Muối ớt, Trà Hoàn Ngọc, Yến sào và Nhang.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-3 border-t border-slate-100">
               <span className="text-xs text-slate-500">
-                Đã xem {progress.repoProductsViewed.length}/6 hồ sơ sản phẩm
+                Đã xem {progress.repoProductsViewed.length}/8 hồ sơ sản phẩm
               </span>
               <button
                 type="button"
