@@ -306,12 +306,10 @@ export function HomeView({
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-3 sm:px-6 space-y-8 sm:space-y-14">
-
-      {/* 2 DÃY ẢNH TRƯỢT NGANG NGƯỢC CHIỀU NHAU */}
+      {/* 2 DÃY ẢNH & VIDEO TRƯỢT NGANG NGƯỢC CHIỀU NHAU TRẢI DÀI TOÀN MÀN HÌNH */}
       <section
         aria-label="Dãy ảnh sản phẩm và hoạt động trải nghiệm OCOP Tây Ninh"
-        className="overflow-hidden py-2 space-y-4"
+        className="w-full overflow-hidden py-2 space-y-4"
       >
         {/* Hàng 1: Ảnh sản phẩm OCOP & 3 Video tự động phát ngay sau sản phẩm tương ứng (chạy từ phải sang trái) */}
         <div className="carousel-track">
@@ -383,6 +381,7 @@ export function HomeView({
         </div>
       </section>
 
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 space-y-8 sm:space-y-14">
       {/* BỐ CỤC LƯỚI 2 CỘT CHO 4 TRẠM HỌC TẬP CHÍNH (DÙNG ĐÚNG ẢNH TRONG /image/) */}
       <section aria-labelledby="stations-heading" className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
