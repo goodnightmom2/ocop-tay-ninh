@@ -184,13 +184,15 @@ async function startServer() {
         });
 
         const promptText = `Bạn là chuyên gia nhận diện sản phẩm OCOP tỉnh Tây Ninh.
-Hãy quan sát bức ảnh này (có thể là ảnh chụp sản phẩm thực tế, bao bì, nhãn mác hoặc hình minh họa linh vật) và xác định xem ảnh này thuộc sản phẩm nào trong 6 sản phẩm OCOP tiêu biểu của Tây Ninh dưới đây:
+Hãy quan sát bức ảnh này (có thể là ảnh chụp sản phẩm thực tế, bao bì, nhãn mác hoặc hình minh họa linh vật) và xác định xem ảnh này thuộc sản phẩm nào trong 8 sản phẩm OCOP tiêu biểu của Tây Ninh dưới đây:
 1. "honey": Mật ong Bảo An Tây Ninh (Công ty TNHH MTV Ong Mật Bảo An Tây Ninh, chai/hũ mật vàng, con ong) - Loại: Thực phẩm
 2. "custardapple": Mãng cầu Bà Đen Tây Ninh (quả na / mãng cầu xanh, vườn mãng cầu, con sâu xanh) - Loại: Thực phẩm
 3. "ricepaper": Bánh tráng Tây Ninh (bánh tráng phơi sương, bánh tráng siêu mỏng Tân Nhiên, xấp bánh tráng trắng, con sóc) - Loại: Thực phẩm
-4. "shrimpsalt": Muối tôm Thắng Lợi Tây Ninh (OCOP 3 sao, Cơ sở Muối Thắng Lợi, hũ muối tôm màu đỏ cam, con tôm) - Loại: Thực phẩm
+4. "shrimpsalt": Muối ớt / Muối tôm Thắng Lợi Tây Ninh (OCOP 3 sao, Cơ sở Muối Thắng Lợi, hũ/gói muối màu đỏ cam hoặc vàng, con tôm) - Loại: Thực phẩm
 5. "birdsnest": Yến sào Yến Loan Tây Ninh (OCOP 4 sao, Công ty TNHH Loan Phát Huy, tổ yến trắng ngà, hũ yến chưng, chim yến) - Loại: Thực phẩm
 6. "incense": Nhang Vạn Linh Hương Tây Ninh (bó nhang thảo mộc, hộp nhang, làng nghề nhang, con rồng) - Loại: Thủ công mỹ nghệ & Lưu niệm
+7. "cashew": Hạt điều rang muối Tây Ninh (hũ hạt điều rang muối, hạt điều vỏ lụa, con thỏ) - Loại: Thực phẩm
+8. "herbaltea": Dầu tràm gió Mộc Hoá Việt Nam (OCOP 4 sao, Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm tại xã Mộc Hóa, tỉnh Tây Ninh, chai thủy tinh tối màu & hộp xanh Dầu tràm gió Mộc Hoá Việt Nam, con hươu) - Loại: Đồ uống & Dược liệu
 
 Gợi ý tên tệp: "${safeFileName}". Nếu chi tiết trong ảnh gợi ý rõ sản phẩm nào, hãy chọn chính xác mã productKey của sản phẩm đó và mô tả ngắn gọn (1 câu tiếng Việt) dấu hiệu nhận biết sản phẩm và phân loại của nó.`;
 

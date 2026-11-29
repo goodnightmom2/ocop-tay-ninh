@@ -448,7 +448,7 @@ export function HomeView({
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">Bản đồ OCOP</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                Khám phá 8 linh vật & 8 đặc sản (Mật ong, Mãng cầu, Hạt điều, Bánh tráng, Muối ớt, Trà Hoàn Ngọc, Yến sào, Nhang) và bấm chuyển trang trực tiếp sang vị trí thực tế trên Google Maps.
+                Khám phá 8 linh vật & 8 đặc sản (Mật ong, Mãng cầu, Hạt điều, Bánh tráng, Muối ớt, Dầu tràm gió Mộc Hoá Việt Nam, Yến sào, Nhang) và bấm chuyển trang trực tiếp sang vị trí thực tế trên Google Maps.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-3 border-t border-slate-100">
@@ -481,7 +481,7 @@ export function HomeView({
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">Kho sản phẩm</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                Tra cứu đầy đủ 8 hồ sơ chuẩn hóa: Mật ong, Mãng cầu, Hạt điều, Bánh tráng, Muối ớt, Trà Hoàn Ngọc, Yến sào và Nhang.
+                Tra cứu đầy đủ 8 hồ sơ chuẩn hóa: Mật ong, Mãng cầu, Hạt điều, Bánh tráng, Muối ớt, Dầu tràm gió Mộc Hoá Việt Nam, Yến sào và Nhang.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-3 border-t border-slate-100">

@@ -144,13 +144,13 @@ const SIX_OCOP_CATEGORIES = [
     code: '02',
     name: 'Đồ uống (Beverages)',
     detail: 'Trà thảo mộc, nước trái cây lên men, nước giải khát tự nhiên, rượu truyền thống...',
-    tayNinh: 'Trà mãng cầu, trà hoàn ngọc và thức uống thảo mộc tại Phường Tân Ninh, Phường Hòa Thành.'
+    tayNinh: 'Trà mãng cầu và các thức uống thảo mộc tự nhiên tại Phường Tân Ninh, Phường Hòa Thành.'
   },
   {
     code: '03',
     name: 'Thảo dược & Dược liệu',
     detail: 'Sản phẩm chiết xuất từ cây thuốc bản địa, tinh dầu, thực phẩm bảo vệ sức khỏe...',
-    tayNinh: 'Các chế phẩm thảo dược vùng ven núi tại Phường Bình Minh và Xã Tân Châu.'
+    tayNinh: 'Dầu tràm gió Mộc Hoá Việt Nam đạt OCOP 4 sao (Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh).'
   },
   {
     code: '04',

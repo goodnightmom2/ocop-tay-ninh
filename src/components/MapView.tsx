@@ -150,7 +150,7 @@ export function MapView({ onNavigateStation }: MapViewProps) {
           Bản Đồ Hành Trình 8 Tinh Hoa OCOP Tây Ninh
         </h1>
         <p className="text-sm sm:text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
-          Bấm vào bất kỳ sản phẩm nào (<strong>Mật ong</strong>, <strong>Mãng cầu</strong>, <strong>Hạt điều</strong>, <strong>Bánh tráng</strong>, <strong>Muối ớt</strong>, <strong>Trà Hoàn Ngọc</strong>, <strong>Yến sào</strong>, <strong>Nhang</strong>) để <strong>chuyển trang mở định vị Google Maps</strong> tương ứng với địa chỉ thực tế và khám phá hành trình trên bản đồ!
+          Bấm vào bất kỳ sản phẩm nào (<strong>Mật ong</strong>, <strong>Mãng cầu</strong>, <strong>Hạt điều</strong>, <strong>Bánh tráng</strong>, <strong>Muối ớt</strong>, <strong>Dầu tràm gió Mộc Hoá Việt Nam</strong>, <strong>Yến sào</strong>, <strong>Nhang</strong>) để <strong>chuyển trang mở định vị Google Maps</strong> tương ứng với địa chỉ thực tế và khám phá hành trình trên bản đồ!
         </p>
       </header>
 

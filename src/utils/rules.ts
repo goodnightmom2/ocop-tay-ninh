@@ -582,11 +582,11 @@ const PRODUCT_RECOGNITION_METADATA: Record<
   },
   herbaltea: {
     productKey: 'herbaltea',
-    productName: 'TRÀ HOÀN NGỌC 7 NGA',
+    productName: 'DẦU TRÀM GIÓ MỘC HOÁ VIỆT NAM',
     category: 'Đồ uống & Dược liệu',
-    productTypeDetail: 'Trà thảo dược Hoàn Ngọc 7 Nga Tây Ninh · Phường Tân Ninh',
-    mascotName: 'Trà Hoàn Ngọc – Con Hươu',
-    ocopRating: 'OCOP 4 Sao / Dược liệu tiêu biểu Tây Ninh'
+    productTypeDetail: 'Tinh dầu thiên nhiên OCOP 4 Sao · Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm (Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh)',
+    mascotName: 'Dầu tràm gió – Con Hươu',
+    ocopRating: 'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh'
   }
 };
 
@@ -739,18 +739,19 @@ export function recognizeOcopProductFromSignals(
   }
 
   if (
-    normalizedName.includes('hoan-ngoc') ||
-    normalizedName.includes('hoanngoc') ||
-    normalizedName.includes('7-nga') ||
-    normalizedName.includes('7nga') ||
-    normalizedName.includes('tra') ||
-    normalizedName.includes('tea') ||
+    normalizedName.includes('dau-tram') ||
+    normalizedName.includes('dautram') ||
+    normalizedName.includes('tram-gio') ||
+    normalizedName.includes('tramgio') ||
+    normalizedName.includes('moc-hoa') ||
+    normalizedName.includes('mochoa') ||
+    normalizedName.includes('tinh-dau') ||
     normalizedName.includes('huou')
   ) {
     return getRecognitionMetadataByKey(
       'herbaltea',
-      'Nhận diện hộp Trà thảo dược Hoàn Ngọc 7 Nga Tây Ninh (Nhóm Đồ uống & Dược liệu OCOP 4 Sao).',
-      95,
+      'Nhận diện chai & hộp Dầu tràm gió Mộc Hoá Việt Nam (Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm – OCOP 4 Sao).',
+      96,
       'smart-visual'
     );
   }

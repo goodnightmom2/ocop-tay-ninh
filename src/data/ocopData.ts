@@ -769,10 +769,10 @@ export const STEM_CHARACTERS: StemCharacter[] = [
   },
   {
     key: 'deer',
-    name: 'Hươu Sao Thảo Dược',
-    badge: 'Trà Hoàn Ngọc – Con Hươu',
-    role: 'Linh vật Trà Hoàn Ngọc 7 Nga',
-    desc: 'Điềm đạm, am hiểu thảo dược quý cây Hoàn Ngọc Tây Ninh giúp thanh nhiệt và chăm sóc sức khỏe.'
+    name: 'Hươu Sao Dược Liệu',
+    badge: 'Dầu tràm gió – Con Hươu',
+    role: 'Linh vật Dầu tràm gió Mộc Hoá Việt Nam',
+    desc: 'Điềm đạm, am hiểu tinh dầu tràm gió thiên nhiên 100% đạt chuẩn OCOP 4 sao tại Nhà máy Mộc Hoa Tràm (Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh).'
   }
 ];
 
@@ -1086,9 +1086,9 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
   },
   {
     key: 'herbaltea',
-    name: 'Trà Hoàn Ngọc',
-    shortLabel: 'Trà Hoàn Ngọc – Con Hươu',
-    district: 'Phường Tân Ninh',
+    name: 'Dầu tràm gió Mộc Hoá Việt Nam',
+    shortLabel: 'Dầu tràm gió – Con Hươu',
+    district: 'Xã Mộc Hóa',
     coordinates: { x: 46, y: 52 },
     patrolWaypoints: [
       { x: 46, y: 52 },
@@ -1099,49 +1099,49 @@ export const MAP_PRODUCT_PINS: MapProductPin[] = [
     ],
     mascotKey: 'deer',
     mascotName: 'Con Hươu',
-    mascotBadge: 'Trà Hoàn Ngọc - Con Hươu',
-    mascotImage: '/image/mascot-tra-hoan-ngoc.png',
-    icon: '🍵',
-    title: 'Trà Hoàn Ngọc 7 Nga Tây Ninh – Linh vật Hươu Sao Thảo Dược',
-    location: '📍 Địa chỉ: 7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
-    googleMapsAddress: '7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
+    mascotBadge: 'Dầu tràm gió - Con Hươu',
+    mascotImage: '/image/mascot-dau-tram.png',
+    icon: '🌿',
+    title: 'Dầu Tràm Gió Mộc Hoá Việt Nam (OCOP 4 Sao) – Linh vật Hươu Sao Dược Liệu',
+    location: '📍 Đơn vị & nơi sản xuất: Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh.',
+    googleMapsAddress: 'Nhà máy Mộc Hoa Tràm, Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('7 Nga Tây Ninh, Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh'),
-    desc: 'Trà Hoàn Ngọc 7 Nga Tây Ninh là thương hiệu trà thảo dược nổi tiếng của tỉnh Tây Ninh, chế biến từ lá và rễ cây dược liệu Hoàn Ngọc trồng theo quy trình sạch chuẩn hóa. Sản phẩm giàu hoạt chất sinh học tự nhiên (flavonoid, triterpenoid), mang hương thơm thảo mộc dịu mát, giúp thanh nhiệt, giải độc và tăng cường sức đề kháng.',
+      encodeURIComponent('Nhà máy Mộc Hoa Tràm, Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh'),
+    desc: 'Dầu tràm gió Mộc Hoá Việt Nam là sản phẩm tinh dầu thiên nhiên 100% đạt chuẩn OCOP 4 sao, được chưng cất và sản xuất bởi Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh. Sản phẩm giàu hoạt chất Eucalyptol (1,8-Cineol) và α-Terpineol tự nhiên từ vùng nguyên liệu tràm gió bản địa, giúp giữ ấm cơ thể, kháng khuẩn đường hô hấp và chăm sóc sức khỏe an toàn.',
     hasVideo: false,
-    productImage: '/image/map-trahoanngoc.jpg',
+    productImage: '/image/map-dautram.jpg',
     profile: {
-      productName: 'Trà Thảo Dược Hoàn Ngọc 7 Nga Tây Ninh (OCOP 4 Sao)',
-      locality: '7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
-      producer: 'Doanh nghiệp Tư nhân / Công ty TNHH Hoàn Ngọc 7 Nga Tây Ninh',
-      contact: 'Địa chỉ: Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Phường Tân Ninh, Tỉnh Tây Ninh',
-      category: 'Đồ uống / Dược liệu & Sản phẩm từ dược liệu (OCOP 4 Sao)',
-      ocopRating: 'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh (Tiềm năng 5 sao)',
-      decisionCode: 'Chứng nhận ISO 22000 / HACCP & Sản phẩm OCOP tỉnh Tây Ninh'
+      productName: 'Dầu Tràm Gió Mộc Hoá Việt Nam (OCOP 4 Sao)',
+      locality: 'Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh',
+      producer: 'Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm',
+      contact: 'Đơn vị & nơi sản xuất: Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh.',
+      category: 'Thảo dược & Dược liệu (Tinh dầu thiên nhiên – OCOP 4 Sao)',
+      ocopRating: 'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh',
+      decisionCode: 'Chứng nhận đạt chuẩn OCOP 4 sao tỉnh Tây Ninh (Giải Nhì Hội thi OCOP tỉnh Tây Ninh 2026)'
     },
     documentarySummary: {
       duration: '02:15',
       highlights: [
-        'Chiết xuất và sấy lạnh khép kín từ vùng trồng cây dược liệu Hoàn Ngọc sạch tại Tây Ninh, không phụ gia hóa chất.',
-        'Sản phẩm tiêu biểu thuộc nhóm ngành Đồ uống & Dược liệu của chương trình OCOP tỉnh Tây Ninh.'
+        'Đơn vị & nơi sản xuất: Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh.',
+        'Tinh dầu tràm gió thiên nhiên 100% đạt chuẩn OCOP 4 sao, đạt Giải Nhì Hội thi "OCOP - Vươn tầm nông sản Việt" tỉnh Tây Ninh năm 2026.'
       ],
       productionSteps: [
-        '01. Thu hái lá và rễ cây Hoàn Ngọc đạt độ tuổi dược tính tối ưu từ vùng trồng chuẩn hóa',
-        '02. Rửa ozon, sấy thăng hoa / sấy nhiệt thấp khép kín giữ trọn hoạt chất quý tự nhiên',
-        '03. Đóng gói túi lọc tiện lợi đạt chuẩn ISO 22000 và dán tem chứng nhận OCOP Tây Ninh'
+        '01. Thu hoạch lá và cành tràm gió tươi đạt hàm lượng tinh dầu cao từ vùng nguyên liệu chuẩn hóa',
+        '02. Chưng cất lôi cuốn hơi nước khép kín tại Nhà máy Mộc Hoa Tràm (Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh)',
+        '03. Kiểm định hàm lượng Cineol tinh khiết, đóng chai thủy tinh tối màu và dán tem OCOP 4 sao'
       ]
     },
     fieldQuiz: {
-      question: 'Trà Hoàn Ngọc 7 Nga Tây Ninh thuộc nhóm ngành hàng OCOP nào và có địa chỉ tại đâu?',
+      question: 'Đơn vị, nơi sản xuất và hạng sao OCOP của sản phẩm Dầu tràm gió Mộc Hoá Việt Nam là gì?',
       options: [
-        { val: '1', label: 'A. Nhóm Đồ uống / Dược liệu OCOP – Địa chỉ: Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Tân Ninh, Tây Ninh' },
-        { val: '2', label: 'B. Nhóm Vật liệu xây dựng công nghiệp' },
-        { val: '3', label: 'C. Nước ngọt có ga pha phẩm màu nhân tạo' }
+        { val: '1', label: 'A. Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh – Đạt chuẩn OCOP 4 sao' },
+        { val: '2', label: 'B. Cơ sở pha chế hương liệu tổng hợp không có chứng nhận OCOP' },
+        { val: '3', label: 'C. Nhóm Vật liệu xây dựng công nghiệp' }
       ],
       correctVal: '1',
-      correctExplain: 'Chính xác! Hươu Sao chúc mừng bạn đã xác định đúng Trà Hoàn Ngọc 7 Nga thuộc nhóm Đồ uống & Dược liệu OCOP tại KP Hiệp Nghĩa, Tân Ninh, Tây Ninh.',
-      wrongExplain: 'Chưa đúng! Hãy xem lại thông tin nhóm ngành Đồ uống / Dược liệu và địa chỉ của Trà Hoàn Ngọc 7 Nga nhé.'
+      correctExplain: 'Chính xác! Dầu tràm gió Mộc Hoá Việt Nam đạt chuẩn OCOP 4 sao, sản xuất bởi Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh.',
+      wrongExplain: 'Chưa đúng! Hãy kiểm tra lại đơn vị sản xuất Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm tại xã Mộc Hóa, tỉnh Tây Ninh và chứng nhận OCOP 4 sao nhé.'
     }
   },
   {
@@ -1507,34 +1507,34 @@ export const REPOSITORY_PRODUCTS: ProductRepositoryItem[] = [
   },
   {
     key: 'herbaltea',
-    name: 'TRÀ HOÀN NGỌC 7 NGA',
-    header: '🍵 HỒ SƠ: TRÀ THẢO DƯỢC HOÀN NGỌC 7 NGA – OCOP 4 SAO (LINH VẬT CON HƯƠU)',
-    icon: '🍵',
+    name: 'DẦU TRÀM GIÓ MỘC HOÁ VIỆT NAM',
+    header: '🌿 HỒ SƠ: DẦU TRÀM GIÓ MỘC HOÁ VIỆT NAM – OCOP 4 SAO (LINH VẬT CON HƯƠU)',
+    icon: '🌿',
     mascotKey: 'deer',
-    mascotName: 'Trà Hoàn Ngọc – Con Hươu',
-    mascotImage: '/image/mascot-tra-hoan-ngoc.png',
-    location: '7 Nga Tây Ninh: Nguyễn Trọng Cát/37 F, kp Hiệp Nghĩa, Tân Ninh, Tây Ninh',
-    producer: 'Doanh nghiệp Tư nhân / Công ty TNHH Hoàn Ngọc 7 Nga Tây Ninh',
+    mascotName: 'Dầu tràm gió – Con Hươu',
+    mascotImage: '/image/mascot-dau-tram.png',
+    location: 'Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh',
+    producer: 'Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh',
     category: 'Đồ uống & Dược liệu',
-    ocop: 'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh (Nhóm Đồ uống / Dược liệu)',
+    ocop: 'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh',
     stars: 4,
-    decisionNumber: 'Chứng nhận ISO 22000 / HACCP & Sản phẩm OCOP 4 sao tỉnh Tây Ninh',
-    desc: 'Trà Hoàn Ngọc 7 Nga Tây Ninh được sản xuất từ lá và rễ cây dược liệu Hoàn Ngọc nuôi trồng sạch tại Tây Ninh, ứng dụng dây chuyền sấy khép kín hiện đại giúp giữ trọn hoạt chất quý flavonoid và triterpenoid, hỗ trợ thanh nhiệt và bảo vệ sức khỏe.',
+    decisionNumber: 'Chứng nhận đạt chuẩn OCOP 4 sao tỉnh Tây Ninh (Giải Nhì Hội thi OCOP tỉnh Tây Ninh 2026)',
+    desc: 'Dầu tràm gió Mộc Hoá Việt Nam là tinh dầu thiên nhiên 100% đạt chuẩn OCOP 4 sao tỉnh Tây Ninh. Đơn vị & nơi sản xuất: Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh. Sản phẩm chưng cất khép kín từ lá và cành cây tràm gió nguyên chất, giàu Eucalyptol (1,8-Cineol) và α-Terpineol giúp giữ ấm, kháng khuẩn tự nhiên và bảo vệ sức khỏe.',
     highlights: [
-      'Chế biến từ nguồn dược liệu cây Hoàn Ngọc sạch chuẩn hóa của thương hiệu 7 Nga Tây Ninh',
-      'Quy trình sản xuất đạt tiêu chuẩn quốc tế ISO 22000, không chất bảo quản tổng hợp',
-      'Địa chỉ chính thức: Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Phường Tân Ninh, Tỉnh Tây Ninh'
+      'Đơn vị & nơi sản xuất: Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh',
+      'Đạt chuẩn OCOP 4 sao tỉnh Tây Ninh và đạt Giải Nhì Hội thi "OCOP - Vươn tầm nông sản Việt" tỉnh Tây Ninh năm 2026',
+      'Tinh dầu thiên nhiên 100% không pha tạp chất hóa học, đóng chai thủy tinh tối màu bảo toàn hoạt chất quý'
     ],
     verificationChecklist: [
-      'Kiểm tra logo thương hiệu Trà Hoàn Ngọc 7 Nga Tây Ninh và tem OCOP 4 sao trên vỏ hộp',
-      'Xác minh địa chỉ Nguyễn Trọng Cát/37 F, KP Hiệp Nghĩa, Tân Ninh, Tây Ninh',
-      'Kiểm tra màng co niêm phong hộp trà, số lô sản xuất và hạn sử dụng'
+      'Kiểm tra nhãn hộp xanh Dầu tràm gió Mộc Hoá Việt Nam, logo Mộc Hoa Tràm và chứng nhận OCOP 4 sao (4 ngôi sao vàng)',
+      'Xác minh thông tin Đơn vị & nơi sản xuất: Công ty TNHH Dược phẩm, Dược liệu Mộc Hoa Tràm / Nhà máy Mộc Hoa Tràm, tại Ấp Bình Phong Thạnh 3, xã Mộc Hóa, tỉnh Tây Ninh',
+      'Kiểm tra nắp niêm phong lọ tinh dầu (10 ml), số lô sản xuất và hạn sử dụng rõ ràng trên bao bì'
     ],
     qrCodeData: {
-      batchCode: 'LOT-THN-2026-11',
+      batchCode: 'LOT-DTG-2026-11',
       mfgDate: '01/11/2026',
-      expDate: '01/11/2028',
-      standard: 'ISO 22000 / OCOP 4 Sao Tây Ninh'
+      expDate: '01/11/2029',
+      standard: 'Tinh dầu thiên nhiên 100% / OCOP 4 Sao Tây Ninh'
     }
   }
 ];
