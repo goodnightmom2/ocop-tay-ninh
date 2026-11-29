@@ -433,15 +433,15 @@ export function HomeView({
             </div>
           </article>
 
-          {/* Mục 2: Bản đồ OCOP (/image/ocop-6-animals.png) */}
+          {/* Mục 2: Bản đồ OCOP (/image/ban-do-ocop-banner.jpg) */}
           <article className="bg-white/95 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 shadow-sm">
             <div>
-              <div className="rounded-2xl overflow-hidden mb-4 border border-slate-200/80 aspect-[16/10] bg-amber-50/30 flex items-center justify-center p-1 shadow-xs">
+              <div className="rounded-2xl overflow-hidden mb-4 border border-slate-200/80 aspect-[16/10] bg-[#eef8f5] flex items-center justify-center p-1 shadow-xs">
                 <img
-                  src="/image/ocop-6-animals.png"
-                  alt="Bản đồ OCOP 8 Sản phẩm & 8 Linh vật"
+                  src="/image/ban-do-ocop-banner.jpg"
+                  alt="Bản đồ sản phẩm OCOP tỉnh Tây Ninh – 8 trạm đặc sản"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain block hover:scale-102 transition-transform duration-300"
+                  className="w-full h-full object-contain block hover:scale-102 transition-transform duration-300 rounded-xl"
                 />
               </div>
               <div className="text-xs text-emerald-800 font-semibold mb-1">
