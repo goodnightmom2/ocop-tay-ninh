@@ -14,13 +14,15 @@ interface HomeViewProps {
 const FANNED_LEFT_IMAGES = [
   {
     src: '/image/branch1.jpg',
-    alt: 'Đặc sản Mật ong Tây Ninh',
+    alt: 'Đặc sản Mật ong Bảo An Tây Ninh',
+    sizeClass: 'w-28 h-36 sm:w-36 sm:h-44 md:w-44 md:h-52',
     className:
       '-rotate-12 -translate-x-2 sm:-translate-x-4 translate-y-2 hover:rotate-0 hover:scale-110 hover:z-20'
   },
   {
-    src: '/image/branch3.jpg',
-    alt: 'Đặc sản Mãng cầu Bà Đen Tây Ninh',
+    src: '/image/hero-muoi-thang-loi.jpg',
+    alt: 'Đặc sản Muối ớt & Muối sấy Thắng Lợi Tây Ninh',
+    sizeClass: 'w-36 h-28 sm:w-44 sm:h-32 md:w-52 md:h-40',
     className:
       'rotate-8 translate-x-2 sm:translate-x-5 -translate-y-2 hover:rotate-0 hover:scale-110 hover:z-20'
   }
@@ -28,14 +30,16 @@ const FANNED_LEFT_IMAGES = [
 
 const FANNED_RIGHT_IMAGES = [
   {
-    src: '/image/branch2.jpg',
-    alt: 'Đặc sản Bánh tráng Tây Ninh',
+    src: '/image/hero-dau-tram.jpg',
+    alt: 'Dầu tràm gió OCOP 4 sao – Giải Nhì Hội thi OCOP Tây Ninh',
+    sizeClass: 'w-36 h-28 sm:w-44 sm:h-32 md:w-52 md:h-40',
     className:
       'rotate-12 translate-x-2 sm:translate-x-4 translate-y-2 hover:rotate-0 hover:scale-110 hover:z-20'
   },
   {
-    src: '/image/branch4.jpg',
-    alt: 'Đặc sản Nhang Vạn Linh Hương Tây Ninh',
+    src: '/image/hero-hat-dieu.jpg',
+    alt: 'Đặc sản Hạt điều rang muối Như Anh OCOP Tây Ninh',
+    sizeClass: 'w-36 h-28 sm:w-44 sm:h-32 md:w-52 md:h-40',
     className:
       '-rotate-9 -translate-x-2 sm:-translate-x-5 -translate-y-2 hover:rotate-0 hover:scale-110 hover:z-20'
   }
@@ -228,7 +232,7 @@ export function HomeView({
             {FANNED_LEFT_IMAGES.map((img) => (
               <div
                 key={img.src}
-                className={`w-28 h-36 sm:w-36 sm:h-44 md:w-44 md:h-52 bg-white p-1.5 sm:p-2 rounded-2xl shadow-lg border-2 border-white/95 transition-all duration-300 select-none ${img.className}`}
+                className={`${img.sizeClass} bg-white p-1.5 sm:p-2 rounded-2xl shadow-lg border-2 border-white/95 transition-all duration-300 select-none ${img.className}`}
               >
                 <img
                   src={img.src}
@@ -246,18 +250,15 @@ export function HomeView({
               <span>Cẩm nang số tương tác · Phường Tân Ninh, Tỉnh Tây Ninh</span>
             </div>
 
-            <h1 className="font-hero-title not-italic uppercase tracking-tight leading-tight select-none space-y-1">
+            <h1 className="font-hero-title not-italic uppercase tracking-tight leading-tight select-none space-y-1.5">
               <span className="block text-2xl sm:text-3xl md:text-4xl font-extrabold text-emerald-900 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
                 Khám Phá
               </span>
               <span className="block text-3xl sm:text-5xl md:text-[52px] font-black text-amber-700 [text-shadow:_0_2px_12px_rgba(255,255,255,1),_0_1px_3px_rgba(255,255,255,1)]">
                 OCOP Tây Ninh
               </span>
-              <span className="block text-2xl sm:text-4xl md:text-[40px] font-extrabold text-slate-900 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
-                Cẩm Nang Số
-              </span>
-              <span className="block text-2xl sm:text-4xl md:text-[40px] font-extrabold text-slate-900 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
-                Tương Tác
+              <span className="block whitespace-nowrap text-[17px] sm:text-3xl lg:text-[28px] xl:text-[34px] font-extrabold text-slate-900 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
+                Cẩm Nang Số Tương Tác
               </span>
               <span className="block text-xl sm:text-3xl md:text-4xl font-extrabold text-emerald-800 [text-shadow:_0_2px_10px_rgba(255,255,255,0.95),_0_0_3px_rgba(255,255,255,1)]">
                 Dành Cho Học Sinh
@@ -291,7 +292,7 @@ export function HomeView({
             {FANNED_RIGHT_IMAGES.map((img) => (
               <div
                 key={img.src}
-                className={`w-28 h-36 sm:w-36 sm:h-44 md:w-44 md:h-52 bg-white p-1.5 sm:p-2 rounded-2xl shadow-lg border-2 border-white/95 transition-all duration-300 select-none ${img.className}`}
+                className={`${img.sizeClass} bg-white p-1.5 sm:p-2 rounded-2xl shadow-lg border-2 border-white/95 transition-all duration-300 select-none ${img.className}`}
               >
                 <img
                   src={img.src}
